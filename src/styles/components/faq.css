@@ -1,6 +1,7 @@
-/* v4.2 新界面：常见问题 */
+/* v4.3 工程控制台：常见问题 */
 .faq-list {
-    border-top: 1px solid var(--line);
+    max-width: 860px;
+    border-top: 1px solid var(--line-2);
 }
 
 .faq-item {
@@ -10,12 +11,12 @@
 .faq-item summary {
     list-style: none;
     cursor: pointer;
-    padding: 17px 0;
+    padding: 16px 0;
     display: flex;
     align-items: center;
     justify-content: space-between;
     gap: 14px;
-    font-size: 14.5px;
+    font-size: 13.5px;
     font-weight: 600;
     color: var(--ink);
     user-select: none;
@@ -28,7 +29,7 @@
 .faq-item summary::after {
     content: '+';
     font-family: var(--mono);
-    font-size: 16px;
+    font-size: 14px;
     font-weight: 400;
     color: var(--muted-2);
     flex: none;
@@ -41,11 +42,11 @@
 }
 
 .faq-body {
-    padding: 0 0 17px;
+    padding: 0 0 16px;
     color: var(--muted);
-    font-size: 13.5px;
+    font-size: 12.5px;
     line-height: 1.85;
-    max-width: 780px;
+    max-width: 760px;
 }
 
 .faq-body p + p {

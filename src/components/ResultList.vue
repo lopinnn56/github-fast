@@ -20,7 +20,7 @@ const {
 <template>
     <div class="results" :hidden="!hasLinks">
         <div class="results-head">
-            <h3>加速链接</h3>
+            <h3><span class="out-code">OUTPUT</span> 加速链接</h3>
             <div class="results-head-right">
                 <ModeSwitch />
                 <button class="btn btn-ghost btn-sm" type="button" :disabled="!hasLinks"

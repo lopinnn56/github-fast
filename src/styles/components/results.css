@@ -1,8 +1,8 @@
-/* v4.2 新界面：结果区 */
+/* v4.3 工程控制台：结果区 */
 .results {
-    margin-top: 26px;
-    padding-top: 22px;
-    border-top: 1px solid var(--line);
+    margin-top: 22px;
+    padding-top: 18px;
+    border-top: 1px dashed var(--line-2);
 }
 
 .results-head {
@@ -15,9 +15,25 @@
 }
 
 .results-head h3 {
-    font-size: 14.5px;
-    font-weight: 700;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 12px;
+    font-weight: 600;
+    font-family: var(--mono);
+    letter-spacing: .06em;
     color: var(--ink);
+}
+
+.out-code {
+    padding: 2px 5px;
+    border: 1px solid var(--accent-line);
+    border-radius: 3px;
+    background: var(--accent-soft);
+    color: var(--accent-strong);
+    font-size: 9px;
+    font-weight: 600;
+    letter-spacing: .08em;
 }
 
 .results-head-right {
@@ -30,21 +46,21 @@
 .seg {
     position: relative;
     display: inline-flex;
-    padding: 3px;
-    border-radius: 10px;
-    background: var(--surface-2);
+    padding: 2px;
+    border-radius: var(--radius-sm);
+    background: var(--field);
     border: 1px solid var(--line);
 }
 
 .seg-ind {
     position: absolute;
-    top: 3px;
-    bottom: 3px;
+    top: 2px;
+    bottom: 2px;
     left: 0;
     width: 40px;
-    border-radius: 7px;
-    background: var(--ink);
-    box-shadow: 0 1px 2px rgba(0, 0, 0, .12);
+    border-radius: 3px;
+    background: var(--accent);
+    box-shadow: 0 0 0 1px var(--accent-line);
     transition: left .28s cubic-bezier(.4, 0, .2, 1), width .28s cubic-bezier(.4, 0, .2, 1);
     pointer-events: none;
 }
@@ -54,11 +70,11 @@
     border: none;
     background: transparent;
     color: var(--muted);
-    padding: 4px 11px;
-    border-radius: 7px;
+    padding: 4px 10px;
+    border-radius: 3px;
     cursor: pointer;
-    font-size: 12px;
-    font-family: inherit;
+    font-size: 10.5px;
+    font-family: var(--mono);
     transition: color .2s;
 }
 
@@ -67,7 +83,7 @@
 }
 
 .seg-btn.active {
-    color: var(--surface);
+    color: var(--cta-fg);
 }
 
 .result-list {
@@ -92,7 +108,7 @@
     border: 1px solid var(--line);
     border-radius: var(--radius);
     background: var(--surface);
-    padding: 16px;
+    padding: 14px;
     transition: box-shadow .3s, border-color .3s;
 }
 
@@ -108,13 +124,13 @@
     align-items: center;
     gap: 10px;
     flex-wrap: wrap;
-    padding-bottom: 12px;
-    border-bottom: 1px solid var(--line);
+    padding-bottom: 10px;
+    border-bottom: 1px dashed var(--line);
 }
 
 .group-head .gh-link {
     font-family: var(--mono);
-    font-size: 12px;
+    font-size: 11px;
     color: var(--text-2);
     overflow: hidden;
     text-overflow: ellipsis;
@@ -129,11 +145,11 @@
 
 .ri-tag {
     font-family: var(--mono);
-    font-size: 9.5px;
+    font-size: 9px;
     font-weight: 500;
     letter-spacing: .05em;
     padding: 2px 6px;
-    border-radius: 5px;
+    border-radius: 3px;
     background: var(--accent-soft);
     color: var(--accent-strong);
     flex: none;
@@ -141,7 +157,7 @@
 
 .link-subhead {
     font-family: var(--mono);
-    font-size: 10px;
+    font-size: 9px;
     letter-spacing: .08em;
     text-transform: uppercase;
     color: var(--muted-2);
@@ -149,8 +165,9 @@
 }
 
 .result-item {
-    padding: 11px 10px;
-    border-radius: 10px;
+    padding: 10px 9px;
+    border-radius: var(--radius-sm);
+    border-left: 2px solid transparent;
     margin-top: 2px;
     animation: rise .32s ease both;
     transition: background .16s;
@@ -158,11 +175,12 @@
 
 .result-item:hover {
     background: var(--surface-2);
+    border-left-color: var(--accent-line);
 }
 
 .result-item.pinned {
     background: var(--accent-soft);
-    border: 1px solid var(--accent-line);
+    border-left-color: var(--accent);
 }
 
 .result-item .ri-head {
@@ -181,7 +199,7 @@
 }
 
 .result-item .ri-name {
-    font-size: 13px;
+    font-size: 12.5px;
     font-weight: 600;
     color: var(--ink);
     overflow: hidden;
@@ -198,7 +216,7 @@
 .result-item .ri-url {
     display: block;
     font-family: var(--mono);
-    font-size: 11px;
+    font-size: 10.5px;
     color: var(--muted);
     word-break: break-all;
 }

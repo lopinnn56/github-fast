@@ -17,7 +17,7 @@ function readTheme(storage) {
 }
 
 /**
- * 主题 Store（v4.2 新界面）：system / light / dark，选择写入 localStorage。
+ * 主题 Store（v4.3 工程控制台）：system / light / dark，选择写入 localStorage。
  *
  * 应用方式：在 <html> 上写 data-theme="light|dark"，system 时移除该属性，
  * 由 CSS 的 prefers-color-scheme 媒体查询决定。所有环境能力（storage / matchMedia /

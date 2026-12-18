@@ -1,8 +1,8 @@
-/* v4.2 新界面：区块与标题 */
+/* v4.3 工程控制台：区块与标题 */
 .section {
-    max-width: 1120px;
+    max-width: 1180px;
     margin: 0 auto;
-    padding: 84px 24px;
+    padding: 72px 24px;
 }
 
 .container {
@@ -10,40 +10,44 @@
 }
 
 .section-head {
-    max-width: 640px;
-    margin-bottom: 32px;
+    max-width: 680px;
+    margin-bottom: 28px;
+    padding-left: 16px;
+    border-left: 2px solid var(--accent-line);
 }
 
 .eyebrow {
     display: inline-flex;
     align-items: center;
-    gap: 8px;
+    gap: 7px;
     font-family: var(--mono);
-    font-size: 11px;
+    font-size: 10px;
     font-weight: 500;
-    letter-spacing: .12em;
+    letter-spacing: .1em;
     text-transform: uppercase;
     color: var(--accent-strong);
-    margin-bottom: 10px;
+    margin-bottom: 9px;
 }
 
 .eyebrow-dot {
-    width: 16px;
-    height: 1px;
+    width: 6px;
+    height: 6px;
+    border-radius: 1px;
     background: var(--accent);
+    box-shadow: 0 0 0 3px var(--accent-soft);
 }
 
 .section-head h2 {
-    font-size: clamp(26px, 3vw, 34px);
+    font-size: clamp(26px, 3vw, 36px);
     font-weight: 700;
-    letter-spacing: -.035em;
-    line-height: 1.15;
+    letter-spacing: -.04em;
+    line-height: 1.1;
     color: var(--ink);
 }
 
 .section-desc {
     margin-top: 10px;
     color: var(--muted);
-    font-size: 14.5px;
+    font-size: 14px;
     line-height: 1.75;
 }

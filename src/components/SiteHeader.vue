@@ -1,5 +1,5 @@
 <script setup>
-// 顶部导航 + Hero（v4.2 新界面）：左文案 + 右转换预览卡，带明暗主题切换。
+// 顶部导航 + Hero（v4.3 工程控制台）：路由控制台风格，带明暗主题切换。
 import { computed } from 'vue';
 import { useTheme } from '../composables/useTheme.js';
 import { useNodes } from '../composables/useNodes.js';
@@ -18,13 +18,18 @@ const moreCount = computed(function () { return Math.max(total.value - 4, 0); })
         <div class="nav-inner">
             <a class="nav-logo" href="#top" aria-label="GitHub 加速 首页">
                 <span class="nav-mark" aria-hidden="true">
-                    <svg viewBox="0 0 24 24" fill="currentColor"><path d="M13.2 2 4 14.1h5.9L8.8 22 20 9.4h-6.3L13.2 2Z" /></svg>
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"
+                         stroke-linecap="square" stroke-linejoin="miter">
+                        <path d="M5 6l6 6-6 6" />
+                        <path d="M12 18h7" />
+                    </svg>
                 </span>
                 <span class="nav-logo-text">GitHub 加速</span>
+                <span class="nav-status"><i aria-hidden="true"></i>LOCAL</span>
             </a>
 
             <div class="nav-links">
-                <a href="#how">工作方式</a>
+                <a href="#how">使用方式</a>
                 <a href="#tool">转换</a>
                 <a href="#nodes">节点</a>
                 <a href="#faq">FAQ</a>
@@ -55,25 +60,33 @@ const moreCount = computed(function () { return Math.max(total.value - 4, 0); })
     <header id="top" class="hero">
         <div class="hero-inner">
             <div class="hero-copy">
-                <p class="pill"><span class="pill-dot" aria-hidden="true"></span>纯前端工具 · 链接仅在本地拼接</p>
+                <p class="pill">
+                    <span class="pill-dot" aria-hidden="true"></span>
+                    <span class="pill-code">LOCAL ROUTING</span>
+                    <span class="pill-sep">/</span>链接仅在本地拼接
+                </p>
                 <h1>GitHub 加速，<br /><span class="hero-green">一路绿灯。</span></h1>
-                <p class="hero-sub">将 GitHub 链接转换为加速镜像，解决下载慢、克隆卡、Raw 打不开的问题。转换全程在浏览器本地完成，不上传任何链接。</p>
+                <p class="hero-sub">把 GitHub 链接路由到可用镜像节点。转换在浏览器本地完成，不上传链接，不缓存内容。</p>
                 <div class="hero-cta">
-                    <a class="btn btn-primary btn-lg" href="#tool">立即转换 <span aria-hidden="true">→</span></a>
-                    <a class="btn btn-ghost btn-lg" href="#how">查看使用说明</a>
+                    <a class="btn btn-primary btn-lg" href="#tool">开始转换 <span aria-hidden="true">→</span></a>
+                    <a class="btn btn-ghost btn-lg" href="#nodes">查看节点状态</a>
                 </div>
                 <dl class="hero-stats">
                     <div class="hero-stat">
-                        <dt>{{ total }}</dt>
-                        <dd>内置可用节点</dd>
+                        <dt>NODE POOL</dt>
+                        <dd>{{ total }}<small> nodes</small></dd>
                     </div>
                     <div class="hero-stat">
-                        <dt>6h</dt>
-                        <dd>自动巡检周期</dd>
+                        <dt>HEALTH CHECK</dt>
+                        <dd>6h</dd>
                     </div>
                     <div class="hero-stat">
-                        <dt>0</dt>
-                        <dd>链接上传</dd>
+                        <dt>UPLOADS</dt>
+                        <dd>0</dd>
+                    </div>
+                    <div class="hero-stat">
+                        <dt>ROUTE</dt>
+                        <dd>LOCAL</dd>
                     </div>
                 </dl>
             </div>
@@ -82,16 +95,19 @@ const moreCount = computed(function () { return Math.max(total.value - 4, 0); })
                 <div class="preview-wrap">
                     <div class="preview-card">
                         <div class="preview-head">
-                            <span>转换预览</span>
-                            <span class="preview-live"><i aria-hidden="true"></i>LIVE</span>
+                            <span>ROUTE CONSOLE</span>
+                            <span class="preview-live"><i aria-hidden="true"></i>ROUTE OK</span>
+                        </div>
+                        <div class="preview-route" aria-hidden="true">
+                            <span>github.com</span><i>→</i><span>edge mirror</span><i>→</i><span>local</span>
                         </div>
                         <div class="preview-body">
-                            <div class="preview-label">输入 · GitHub 链接</div>
-                            <div class="preview-url">https://github.com/lopinnn56/github-fast/releases/download/v4.2.0/app.zip</div>
-                            <div class="preview-arrow">转换为加速镜像</div>
-                            <div class="preview-label">输出 · 加速链接</div>
+                            <div class="preview-label">INPUT / GITHUB URL</div>
+                            <div class="preview-url">https://github.com/lopinnn56/github-fast/releases/download/v4.3.0/app.zip</div>
+                            <div class="preview-arrow">ROUTE TO MIRROR</div>
+                            <div class="preview-label">OUTPUT / ACCELERATED URL</div>
                             <div class="preview-out">
-                                <div class="preview-url">https://ghproxy.net/github.com/lopinnn56/github-fast/releases/download/v4.2.0/app.zip</div>
+                                <div class="preview-url">https://ghproxy.net/github.com/lopinnn56/github-fast/releases/download/v4.3.0/app.zip</div>
                             </div>
                             <div class="chips">
                                 <span class="chip"><i aria-hidden="true"></i>ghproxy.net</span>
@@ -102,8 +118,8 @@ const moreCount = computed(function () { return Math.max(total.value - 4, 0); })
                             </div>
                         </div>
                         <div class="preview-foot">
-                            <span>本地拼接 · 不上传链接</span>
-                            <span>{{ total }} 个节点可用</span>
+                            <span>LOCAL ROUTING · NO UPLOAD</span>
+                            <span>{{ total }} NODES</span>
                         </div>
                     </div>
                 </div>

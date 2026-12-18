@@ -1,14 +1,15 @@
-/* v4.2 新界面：节点来源说明 */
+/* v4.3 工程控制台：节点来源说明 */
 .src-details {
     margin-top: 18px;
-    border-top: 1px solid var(--line);
+    border-top: 1px dashed var(--line);
     padding-top: 14px;
 }
 
 .src-details summary {
     cursor: pointer;
     color: var(--muted);
-    font-size: 12.5px;
+    font-family: var(--mono);
+    font-size: 10.5px;
     user-select: none;
     transition: color .16s;
 }
@@ -20,7 +21,7 @@
 .src-body {
     margin-top: 12px;
     color: var(--muted);
-    font-size: 12.5px;
+    font-size: 12px;
     line-height: 1.85;
 }
 

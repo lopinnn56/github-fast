@@ -1,4 +1,4 @@
-/* v4.2 新界面：全局轻提示 */
+/* v4.3 工程控制台：全局轻提示 */
 .toast {
     position: fixed;
     bottom: 28px;
@@ -6,10 +6,12 @@
     transform: translateX(-50%);
     z-index: 90;
     padding: 10px 18px;
-    border-radius: 12px;
+    border-radius: var(--radius-sm);
+    border: 1px solid var(--accent-line);
     background: var(--ink);
     color: var(--surface);
-    font-size: 13px;
+    font-family: var(--mono);
+    font-size: 11px;
     font-weight: 500;
     box-shadow: var(--shadow-pop);
     white-space: nowrap;

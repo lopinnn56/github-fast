@@ -1,4 +1,4 @@
-/* v4.2 新界面：响应式 */
+/* v4.3 工程控制台：响应式 */
 @media (max-width: 920px) {
     .hero-inner {
         grid-template-columns: 1fr;
@@ -9,11 +9,19 @@
         grid-template-columns: 1fr;
     }
 
+    .feature-card {
+        border-top-color: var(--line);
+    }
+
     .footer-grid {
         grid-template-columns: 1fr 1fr;
     }
 
     .nav-links {
+        display: none;
+    }
+
+    .nav-status {
         display: none;
     }
 }
@@ -32,7 +40,19 @@
     }
 
     .hero-stats {
-        gap: 22px;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        row-gap: 14px;
+    }
+
+    .hero-stat:nth-child(2) {
+        border-right: 0;
+        padding-right: 0;
+    }
+
+    .hero-stat:nth-child(3),
+    .hero-stat:nth-child(4) {
+        padding-top: 12px;
+        border-top: 1px solid var(--line);
     }
 
     .input-row {
@@ -57,16 +77,19 @@
     }
 
     .node-row {
-        flex-wrap: wrap;
+        grid-template-columns: 24px minmax(0, 1fr) auto;
         row-gap: 6px;
     }
 
     .node-row .n-info {
-        flex: 1 1 100%;
+        flex-wrap: wrap;
+        row-gap: 4px;
     }
 
     .node-row .n-actions {
         margin-left: 0;
+        flex-wrap: wrap;
+        justify-content: flex-end;
     }
 
     .node-row .n-host {
@@ -76,6 +99,18 @@
     .tool-panel,
     .nodes-card {
         padding: 18px;
+    }
+
+    .tool-panel {
+        padding: 0;
+    }
+
+    .tool-panel-body {
+        padding: 18px;
+    }
+
+    .node-table-head {
+        display: none;
     }
 
     .health-actions {

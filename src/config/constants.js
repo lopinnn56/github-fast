@@ -6,7 +6,7 @@
  * 现在统一在此声明，各业务模块只做 `export const X = LIMITS.x` 的兼容再导出。
  */
 
-export const APP_VERSION = '4.2.0';
+export const APP_VERSION = '4.3.0';
 
 /** 浏览器持久化键。改动会破坏老用户数据，务必保持值不变。 */
 export const STORAGE_KEYS = Object.freeze({

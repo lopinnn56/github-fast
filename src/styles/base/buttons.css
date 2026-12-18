@@ -1,19 +1,19 @@
-/* v4.2 新界面：按钮体系（墨黑主按钮 + 描边次按钮 + 迷你按钮） */
+/* v4.3 工程控制台：信号绿主按钮 + 细线次按钮 + 等宽迷你按钮 */
 .btn {
     display: inline-flex;
     align-items: center;
     justify-content: center;
     gap: 8px;
     padding: 9px 16px;
-    border-radius: 10px;
+    border-radius: var(--radius);
     border: 1px solid transparent;
-    font-size: 13.5px;
+    font-size: 13px;
     font-weight: 600;
     line-height: 1.2;
     white-space: nowrap;
     cursor: pointer;
     user-select: none;
-    transition: transform .16s ease, background .18s, border-color .18s, color .18s, box-shadow .18s, opacity .18s;
+    transition: background .16s, border-color .16s, color .16s, opacity .16s;
 }
 
 .btn:focus-visible,
@@ -27,41 +27,43 @@ summary:focus-visible {
 }
 
 .btn-sm {
-    padding: 6px 12px;
-    font-size: 12.5px;
-    border-radius: 9px;
+    padding: 6px 11px;
+    font-size: 12px;
+    border-radius: var(--radius-sm);
 }
 
 .btn-lg {
-    padding: 12px 22px;
-    font-size: 14.5px;
-    border-radius: 12px;
+    padding: 12px 20px;
+    font-size: 14px;
+    border-radius: var(--radius);
 }
 
 .btn-primary {
-    background: var(--ink);
-    color: var(--surface);
-    box-shadow: 0 1px 2px rgba(0, 0, 0, .12);
+    background: var(--cta-bg);
+    border-color: var(--cta-bg);
+    color: var(--cta-fg);
+    box-shadow: 0 0 0 1px rgba(0, 0, 0, .02);
 }
 
 .btn-primary:hover:not(:disabled) {
-    opacity: .88;
-    transform: translateY(-1px);
+    background: var(--cta-bg-hover);
+    border-color: var(--cta-bg-hover);
 }
 
 .btn-primary:active:not(:disabled) {
-    transform: translateY(0);
+    transform: translateY(1px);
 }
 
 .btn-ghost {
-    background: var(--surface);
+    background: transparent;
     border-color: var(--line-2);
     color: var(--text-2);
 }
 
 .btn-ghost:hover:not(:disabled) {
-    border-color: var(--ink);
-    color: var(--ink);
+    border-color: var(--accent);
+    color: var(--accent-strong);
+    background: var(--accent-soft);
 }
 
 .btn:disabled {
@@ -88,11 +90,12 @@ summary:focus-visible {
     justify-content: center;
     gap: 4px;
     padding: 4px 10px;
-    border-radius: 8px;
+    border-radius: var(--radius-sm);
     border: 1px solid var(--line);
-    background: var(--surface);
+    background: transparent;
     color: var(--muted);
-    font-size: 11.5px;
+    font-family: var(--mono);
+    font-size: 10.5px;
     font-weight: 500;
     line-height: 1.4;
     white-space: nowrap;
@@ -101,9 +104,9 @@ summary:focus-visible {
 }
 
 .mini-btn:hover {
-    color: var(--ink);
-    border-color: var(--line-2);
-    background: var(--surface-2);
+    color: var(--accent-strong);
+    border-color: var(--accent);
+    background: var(--accent-soft);
 }
 
 .mini-btn.copied {

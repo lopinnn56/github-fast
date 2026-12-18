@@ -1,11 +1,11 @@
 <template>
-    <!-- v4.2：FAQ 区块（5 个 details 内容原样保留，样式重做）。 -->
+    <!-- v4.3：FAQ 区块（5 个 details 内容原样保留，样式重做）。 -->
     <section id="faq" class="section faq" aria-labelledby="faqTitle">
         <div class="container">
             <div class="section-head">
-                <p class="eyebrow"><span class="eyebrow-dot" aria-hidden="true"></span>04 — FAQ</p>
+                <p class="eyebrow"><span class="eyebrow-dot" aria-hidden="true"></span>04 / DOCS</p>
                 <h2 id="faqTitle">常见问题</h2>
-                <p class="section-desc">关于使用方式与原理的快速解答。</p>
+                <p class="section-desc">关于路由、节点与本地转换的快速解答。</p>
             </div>
             <div class="faq-list">
                 <details class="faq-item">

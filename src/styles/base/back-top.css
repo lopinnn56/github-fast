@@ -1,18 +1,19 @@
-/* v4.2 新界面：返回顶部 */
+/* v4.3 工程控制台：返回顶部 */
 .back-top {
     position: fixed;
     right: 20px;
     bottom: 24px;
     z-index: 50;
-    width: 40px;
-    height: 40px;
+    width: 36px;
+    height: 36px;
     display: grid;
     place-items: center;
-    border-radius: 50%;
+    border-radius: var(--radius-sm);
     border: 1px solid var(--line-2);
     background: var(--surface);
     color: var(--text-2);
-    font-size: 15px;
+    font-family: var(--mono);
+    font-size: 13px;
     line-height: 1;
     cursor: pointer;
     box-shadow: var(--shadow-card);
@@ -24,9 +25,9 @@
 }
 
 .back-top:hover {
-    border-color: var(--ink);
-    color: var(--ink);
-    transform: translateY(-2px);
+    border-color: var(--accent);
+    color: var(--accent-strong);
+    background: var(--accent-soft);
 }
 
 .back-top:active {

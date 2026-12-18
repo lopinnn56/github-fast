@@ -1,13 +1,13 @@
-/* v4.2 新界面：节点健康检查控制条 */
+/* v4.3 工程控制台：节点健康检查控制条 */
 .health-bar {
     display: flex;
     align-items: center;
     justify-content: space-between;
     gap: 12px;
     flex-wrap: wrap;
-    background: var(--surface-2);
+    background: var(--field);
     border: 1px solid var(--line);
-    border-radius: 12px;
+    border-radius: var(--radius-sm);
     padding: 10px 14px;
     margin-bottom: 14px;
 }
@@ -20,14 +20,28 @@
 }
 
 .health-title {
-    font-size: 12.5px;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-family: var(--mono);
+    font-size: 10px;
     font-weight: 600;
-    color: var(--text);
+    letter-spacing: .06em;
+    color: var(--muted);
+}
+
+.health-dot {
+    width: 6px;
+    height: 6px;
+    border-radius: 1px;
+    background: var(--accent);
+    box-shadow: 0 0 0 3px var(--accent-soft);
 }
 
 .health-meta {
-    font-size: 12px;
-    color: var(--muted);
+    font-family: var(--mono);
+    font-size: 10px;
+    color: var(--muted-2);
 }
 
 .health-actions {
@@ -41,7 +55,8 @@
     display: inline-flex;
     align-items: center;
     gap: 6px;
-    font-size: 12px;
+    font-family: var(--mono);
+    font-size: 10px;
     color: var(--muted);
     cursor: pointer;
     user-select: none;
@@ -61,11 +76,12 @@
 .health-removed {
     margin: -6px 0 14px;
     padding: 8px 12px;
-    border-radius: 10px;
+    border-radius: var(--radius-sm);
     background: var(--bad-soft);
     border: 1px solid rgba(220, 38, 38, .22);
     color: var(--bad);
-    font-size: 12px;
+    font-family: var(--mono);
+    font-size: 10px;
     line-height: 1.5;
     word-break: break-word;
 }

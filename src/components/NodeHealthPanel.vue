@@ -42,7 +42,7 @@ const removedText = computed(function () {
 <template>
     <div class="health-bar">
         <div class="health-info">
-            <span class="health-title">自动检测</span>
+            <span class="health-title"><span class="health-dot" aria-hidden="true"></span>自动检测</span>
             <span class="health-meta">{{ lastRunText }}</span>
             <span v-if="resultText" class="health-meta">· {{ resultText }}</span>
         </div>

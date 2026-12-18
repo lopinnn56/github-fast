@@ -1,4 +1,4 @@
-/* v4.2 新界面：页面背景（极淡网格 + 顶部柔光）与跳转链接 */
+/* v4.3 工程控制台：蓝图网格 + 顶部信号光 */
 .bg {
     position: fixed;
     inset: 0;
@@ -14,20 +14,20 @@
     background-image:
         linear-gradient(var(--grid) 1px, transparent 1px),
         linear-gradient(90deg, var(--grid) 1px, transparent 1px);
-    background-size: 56px 56px;
-    mask-image: radial-gradient(ellipse 85% 60% at 50% 0%, #000 18%, transparent 76%);
-    -webkit-mask-image: radial-gradient(ellipse 85% 60% at 50% 0%, #000 18%, transparent 76%);
+    background-size: 48px 48px;
+    mask-image: radial-gradient(ellipse 90% 62% at 50% 0%, #000 12%, transparent 78%);
+    -webkit-mask-image: radial-gradient(ellipse 90% 62% at 50% 0%, #000 12%, transparent 78%);
 }
 
 .bg-glow {
     position: absolute;
-    width: 900px;
-    height: 540px;
-    top: -280px;
+    width: 760px;
+    height: 440px;
+    top: -260px;
     left: 50%;
     transform: translateX(-50%);
-    background: radial-gradient(ellipse at center, var(--glow), transparent 66%);
-    filter: blur(20px);
+    background: radial-gradient(ellipse at center, var(--glow), transparent 68%);
+    filter: blur(24px);
 }
 
 .skip-link {
@@ -36,7 +36,7 @@
     left: 16px;
     z-index: 100;
     padding: 8px 14px;
-    border-radius: 9px;
+    border-radius: var(--radius-sm);
     background: var(--ink);
     color: var(--surface);
     font-size: 13px;

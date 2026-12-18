@@ -1,49 +1,52 @@
-/* v4.2 新界面：使用方式卡片 */
+/* v4.3 工程控制台：三步 Runbook */
 .feature-grid {
     display: grid;
     grid-template-columns: repeat(3, 1fr);
-    gap: 16px;
+    gap: 1px;
+    border: 1px solid var(--line);
+    background: var(--line);
 }
 
 .feature-card {
     background: var(--surface);
-    border: 1px solid var(--line);
-    border-radius: var(--radius);
+    border: 0;
+    border-top: 2px solid transparent;
     padding: 22px;
-    transition: transform .2s ease, box-shadow .2s ease, border-color .2s ease;
+    transition: background .18s ease, border-color .18s ease;
 }
 
 .feature-card:hover {
-    transform: translateY(-2px);
-    box-shadow: var(--shadow-card);
-    border-color: var(--line-2);
+    background: var(--surface-2);
+    border-top-color: var(--accent);
 }
 
 .feature-num {
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    width: 30px;
-    height: 30px;
-    border-radius: 9px;
+    min-width: 30px;
+    height: 24px;
+    padding: 0 6px;
+    border-radius: var(--radius-sm);
+    border: 1px solid var(--accent-line);
     background: var(--accent-soft);
     color: var(--accent-strong);
     font-family: var(--mono);
-    font-size: 11px;
+    font-size: 10px;
     font-weight: 600;
-    margin-bottom: 14px;
+    margin-bottom: 16px;
 }
 
 .feature-card h3 {
-    font-size: 15px;
+    font-size: 14.5px;
     font-weight: 700;
     color: var(--ink);
-    margin-bottom: 6px;
+    margin-bottom: 7px;
 }
 
 .feature-card p {
     color: var(--muted);
-    font-size: 13.5px;
+    font-size: 13px;
     line-height: 1.75;
 }
 
@@ -51,12 +54,12 @@
 .faq-body code,
 .hint code {
     font-family: var(--mono);
-    font-size: .88em;
-    background: var(--surface-2);
+    font-size: .86em;
+    background: var(--field);
     border: 1px solid var(--line);
     color: var(--text-2);
     padding: 1px 5px;
-    border-radius: 5px;
+    border-radius: var(--radius-sm);
 }
 
 .feature-card em,

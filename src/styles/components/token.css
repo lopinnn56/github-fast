@@ -1,16 +1,17 @@
-/* v4.2 新界面：GitHub Token 折叠区 */
+/* v4.3 工程控制台：GitHub Token 折叠区 */
 .token-details {
     margin-top: 14px;
     border: 1px solid var(--line);
-    border-radius: 12px;
-    background: var(--surface-2);
+    border-radius: var(--radius-sm);
+    background: var(--field);
     padding: 0 14px;
 }
 
 .token-details summary {
     cursor: pointer;
     color: var(--muted);
-    font-size: 12.5px;
+    font-family: var(--mono);
+    font-size: 10.5px;
     padding: 10px 0;
     user-select: none;
     transition: color .16s;
@@ -32,11 +33,11 @@
     min-width: 200px;
     height: 36px;
     padding: 0 10px;
-    border-radius: 9px;
+    border-radius: var(--radius-sm);
     border: 1px solid var(--line-2);
     background: var(--field);
     color: var(--text);
-    font-size: 12.5px;
+    font-size: 11.5px;
     font-family: var(--mono);
     outline: none;
     transition: border-color .18s, box-shadow .18s;

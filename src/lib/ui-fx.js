@@ -21,7 +21,7 @@ export function debounce(fn, ms) {
 
 // Google Fonts 对大陆用户不可达：以非阻塞方式加载（不写入 HTML，避免 CSP 需要 unsafe-inline）。
 // 加载失败 / 超时自动留在 print 媒体上（等效禁用），页面始终使用系统字体回退。
-// v4.2 新界面：全无衬线 Inter + 等宽 JetBrains Mono。
+// v4.3 工程控制台：全无衬线 Inter + 等宽 JetBrains Mono。
 const FONTS_HREF = 'https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap';
 
 export function loadWebFontsAsync() {

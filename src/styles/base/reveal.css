@@ -1,8 +1,8 @@
-/* v4.2 新界面：滚动入场 */
+/* v4.3 工程控制台：滚动入场 */
 .reveal {
     opacity: 0;
-    transform: translateY(14px);
-    transition: opacity .55s ease, transform .55s ease;
+    transform: translateY(8px);
+    transition: opacity .34s ease, transform .34s ease;
     transition-delay: var(--i, 0ms);
 }
 

@@ -1,15 +1,16 @@
-/* v4.2 新界面：页脚 */
+/* v4.3 工程控制台：页脚 */
 .footer {
-    border-top: 1px solid var(--line);
-    padding: 44px 24px 26px;
+    border-top: 1px solid var(--line-2);
+    background: var(--surface);
+    padding: 40px 24px 24px;
 }
 
 .footer-grid {
-    max-width: 1120px;
+    max-width: 1180px;
     margin: 0 auto;
     display: grid;
     grid-template-columns: 1.6fr 1fr 1fr 1fr;
-    gap: 32px;
+    gap: 28px;
 }
 
 .footer-logo {
@@ -24,10 +25,11 @@
 .footer-mark {
     width: 22px;
     height: 22px;
-    border-radius: 7px;
+    border-radius: var(--radius-sm);
+    border: 1px solid var(--accent-line);
     display: grid;
     place-items: center;
-    background: var(--ink);
+    background: var(--accent-soft);
     color: var(--accent);
 }
 
@@ -38,9 +40,32 @@
 
 .footer-brand p {
     margin-top: 8px;
-    font-size: 12.5px;
+    font-size: 12px;
     color: var(--muted);
     max-width: 240px;
+}
+
+.footer-brand .footer-status {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    margin-top: 12px;
+    padding: 3px 7px;
+    border: 1px solid var(--line);
+    border-radius: var(--radius-sm);
+    background: var(--field);
+    color: var(--muted-2);
+    font-family: var(--mono);
+    font-size: 9px;
+    letter-spacing: .06em;
+}
+
+.footer-status .status-dot {
+    width: 5px;
+    height: 5px;
+    border-radius: 1px;
+    background: var(--accent);
+    box-shadow: 0 0 0 2px var(--accent-soft);
 }
 
 .footer-col {
@@ -51,37 +76,40 @@
 
 .footer-col-title {
     font-family: var(--mono);
-    font-size: 10px;
-    letter-spacing: .1em;
+    font-size: 9.5px;
+    letter-spacing: .12em;
     text-transform: uppercase;
     color: var(--muted-2);
     margin-bottom: 2px;
 }
 
 .footer-col a {
-    font-size: 12.5px;
+    font-size: 12px;
     color: var(--muted);
     width: fit-content;
     transition: color .16s;
 }
 
 .footer-col a:hover {
-    color: var(--ink);
+    color: var(--accent-strong);
 }
 
 .footer-note {
-    font-size: 11.5px;
+    font-family: var(--mono);
+    font-size: 9.5px;
     color: var(--muted-2);
 }
 
 .footer-bottom {
-    max-width: 1120px;
-    margin: 30px auto 0;
+    max-width: 1180px;
+    margin: 28px auto 0;
     padding-top: 16px;
     border-top: 1px solid var(--line);
     display: flex;
     justify-content: space-between;
     gap: 16px;
-    font-size: 11.5px;
+    font-family: var(--mono);
+    font-size: 9.5px;
+    line-height: 1.6;
     color: var(--muted-2);
 }

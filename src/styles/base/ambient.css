@@ -1,7 +1,13 @@
-/* v4.2 新界面：背景柔光呼吸动画（极轻，不影响性能） */
+/* v4.3 工程控制台：信号灯与背景柔光（极轻，不影响性能） */
 @media (prefers-reduced-motion: no-preference) {
     .bg-glow {
         animation: glow-drift 16s ease-in-out infinite alternate;
+    }
+
+    .preview-live i,
+    .nav-status i,
+    .console-status i {
+        animation: signal-pulse 2.4s ease-in-out infinite;
     }
 }
 
