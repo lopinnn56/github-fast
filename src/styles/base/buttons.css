@@ -1,69 +1,116 @@
-/* v4 拆分：来自 base.css:138-205（内容原样保留） */
-/* ---------- Buttons ---------- */
+/* v4.2 新界面：按钮体系（墨黑主按钮 + 描边次按钮 + 迷你按钮） */
 .btn {
     display: inline-flex;
     align-items: center;
     justify-content: center;
     gap: 8px;
-    border: none;
+    padding: 9px 16px;
     border-radius: 10px;
-    cursor: pointer;
-    font-size: .98rem;
+    border: 1px solid transparent;
+    font-size: 13.5px;
     font-weight: 600;
-    font-family: inherit;
-    text-decoration: none;
-    transition: background-color .2s, border-color .2s, color .2s, transform .15s, box-shadow .2s, opacity .2s;
+    line-height: 1.2;
+    white-space: nowrap;
+    cursor: pointer;
+    user-select: none;
+    transition: transform .16s ease, background .18s, border-color .18s, color .18s, box-shadow .18s, opacity .18s;
 }
-.btn-primary {
-    position: relative;
-    overflow: hidden;
-    background: var(--accent);
-    color: #fff;
-    padding: 12px 24px;
-}
-.btn-primary::after {
-    content: '';
-    position: absolute;
-    top: 0;
-    left: -60%;
-    width: 45%;
-    height: 100%;
-    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, .35), transparent);
-    transform: skewX(-20deg);
-    transition: left .55s ease;
-    pointer-events: none;
-}
-.btn-primary:hover::after { left: 125%; }
-.btn-primary:hover {
-    background: var(--accent-hover);
-    transform: translateY(-1px);
-    box-shadow: 0 10px 28px rgba(217, 119, 87, .28);
-}
-.btn-primary:active { transform: translateY(0); }
-.btn-ghost {
-    background: transparent;
-    color: var(--text);
-    border: 1px solid var(--border-strong);
-    padding: 11px 24px;
-}
-.btn-ghost:hover { border-color: var(--accent); color: var(--accent); }
-.btn:focus-visible, button:focus-visible {
+
+.btn:focus-visible,
+button:focus-visible,
+a:focus-visible,
+input:focus-visible,
+textarea:focus-visible,
+summary:focus-visible {
     outline: 2px solid var(--accent);
     outline-offset: 2px;
 }
-.btn:disabled { opacity: .5; cursor: not-allowed; }
-.btn-sm { padding: 7px 13px; font-size: .84rem; }
 
-.btn.loading::before {
-    content: '';
-    display: inline-block;
-    width: 10px;
-    height: 10px;
-    margin-right: 6px;
-    border: 2px solid rgba(255, 255, 255, .4);
-    border-top-color: #fff;
-    border-radius: 50%;
-    vertical-align: -1px;
-    animation: spin .6s linear infinite;
+.btn-sm {
+    padding: 6px 12px;
+    font-size: 12.5px;
+    border-radius: 9px;
 }
 
+.btn-lg {
+    padding: 12px 22px;
+    font-size: 14.5px;
+    border-radius: 12px;
+}
+
+.btn-primary {
+    background: var(--ink);
+    color: var(--surface);
+    box-shadow: 0 1px 2px rgba(0, 0, 0, .12);
+}
+
+.btn-primary:hover:not(:disabled) {
+    opacity: .88;
+    transform: translateY(-1px);
+}
+
+.btn-primary:active:not(:disabled) {
+    transform: translateY(0);
+}
+
+.btn-ghost {
+    background: var(--surface);
+    border-color: var(--line-2);
+    color: var(--text-2);
+}
+
+.btn-ghost:hover:not(:disabled) {
+    border-color: var(--ink);
+    color: var(--ink);
+}
+
+.btn:disabled {
+    opacity: .5;
+    cursor: not-allowed;
+}
+
+.btn.copied {
+    border-color: var(--accent);
+    color: var(--accent-strong);
+}
+
+.btn.copied::before {
+    content: '✓ ';
+}
+
+.btn.loading {
+    opacity: .75;
+}
+
+.mini-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 4px;
+    padding: 4px 10px;
+    border-radius: 8px;
+    border: 1px solid var(--line);
+    background: var(--surface);
+    color: var(--muted);
+    font-size: 11.5px;
+    font-weight: 500;
+    line-height: 1.4;
+    white-space: nowrap;
+    cursor: pointer;
+    transition: color .16s, border-color .16s, background .16s;
+}
+
+.mini-btn:hover {
+    color: var(--ink);
+    border-color: var(--line-2);
+    background: var(--surface-2);
+}
+
+.mini-btn.copied {
+    border-color: var(--accent);
+    color: var(--accent-strong);
+}
+
+.mini-btn.copied::before {
+    content: '✓ ';
+}

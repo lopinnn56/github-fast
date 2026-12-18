@@ -1,81 +1,144 @@
+/**
+ * 设计令牌（v4.2 新界面：浅色极简 + 绿色点缀 + 明暗双主题）。
+ *
+ * 主题切换机制：<html data-theme="light|dark"> 显式覆盖；未设置（system）时
+ * 跟随 prefers-color-scheme。useTheme() 负责读写 localStorage 并设置该属性。
+ */
 :root {
-    color-scheme: dark;
-    --bg: #0d0d0c;
-    --bg-soft: #141413;
-    --card: #161615;
-    --card2: #1b1b1a;
-    --field: #101010;
-    --text: #f0efe9;
-    --muted: #9b9b93;
-    --muted2: #6f6f68;
-    --accent: #d97757;
-    --accent-hover: #e58a67;
-    --accent-soft: rgba(217, 119, 87, .12);
-    --ok: #4ecf9a;
-    --bad: #ff7a90;
-    --border: rgba(255, 255, 255, .09);
-    --border-strong: rgba(255, 255, 255, .16);
-    --glass-bg: rgba(255, 255, 255, .05);
-    --glass-bg-strong: rgba(255, 255, 255, .07);
-    --glass-border: rgba(255, 255, 255, .13);
-    --glass-highlight: rgba(255, 255, 255, .06);
-    --glass-blur: 18px;
-    --glass-sat: 150%;
-    --nav-bg: rgba(13, 13, 12, .8);
-    --field-bg: rgba(255, 255, 255, .045);
-    --row-bg: rgba(255, 255, 255, .04);
-    --shadow-card: 0 12px 36px rgba(0, 0, 0, .3);
-    --shadow-panel: 0 24px 60px rgba(0, 0, 0, .35);
-    --shadow-nodes: 0 18px 48px rgba(0, 0, 0, .32);
-    --shadow-toast: 0 8px 24px rgba(0, 0, 0, .4);
-    --hero-glow-1: rgba(217, 119, 87, .14);
-    --hero-glow-2: rgba(217, 119, 87, .05);
-    --blob-1: rgba(217, 119, 87, .55);
-    --blob-2: rgba(78, 207, 154, .4);
-    --blob-3: rgba(139, 108, 255, .35);
-    --term-bg: #0a0a09;
-    --term-bar: #141413;
-    --term-bright: #f0efe9;
-    --term-text: #9b9b93;
-    --term-dim: #6f6f68;
-    --radius: 16px;
-    --radius-lg: 20px;
-    --font-serif: 'Newsreader', 'Noto Serif SC', ui-serif, 'Iowan Old Style', Georgia, 'Times New Roman', 'Songti SC', serif;
-    --font-sans: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif;
-    --font-mono: ui-monospace, 'SF Mono', Menlo, Consolas, monospace;
+    color-scheme: light;
+
+    --bg: #fafafa;
+    --surface: #ffffff;
+    --surface-2: #f4f4f5;
+    --field: #ffffff;
+
+    --ink: #111113;
+    --text: #18181b;
+    --text-2: #3f3f46;
+    --muted: #71717a;
+    --muted-2: #a1a1aa;
+
+    --line: #e4e4e7;
+    --line-2: #d4d4d8;
+
+    --accent: #10b981;
+    --accent-strong: #059669;
+    --accent-soft: rgba(16, 185, 129, .10);
+    --accent-line: rgba(16, 185, 129, .38);
+
+    --ok: #059669;
+    --ok-soft: rgba(16, 185, 129, .10);
+    --bad: #dc2626;
+    --bad-soft: rgba(220, 38, 38, .08);
+
+    --tag-raw-bg: rgba(245, 158, 11, .12);
+    --tag-raw-fg: #b45309;
+    --tag-file-bg: rgba(59, 130, 246, .12);
+    --tag-file-fg: #1d4ed8;
+    --tag-repo-bg: rgba(139, 92, 246, .12);
+    --tag-repo-fg: #6d28d9;
+    --tag-gist-bg: rgba(236, 72, 153, .12);
+    --tag-gist-fg: #be185d;
+
+    --grid: rgba(17, 17, 19, .035);
+    --glow: rgba(16, 185, 129, .10);
+    --nav-bg: rgba(250, 250, 250, .82);
+    --shadow-card: 0 1px 2px rgba(0, 0, 0, .04), 0 16px 40px -20px rgba(0, 0, 0, .12);
+    --shadow-pop: 0 16px 40px -16px rgba(0, 0, 0, .18);
+
+    --radius-sm: 9px;
+    --radius: 14px;
+    --radius-lg: 18px;
+
+    --sans: 'Inter', system-ui, -apple-system, 'PingFang SC', 'Microsoft YaHei', sans-serif;
+    --mono: 'JetBrains Mono', ui-monospace, Menlo, Consolas, monospace;
 }
 
-@media (prefers-color-scheme: light) {
-    :root {
-        color-scheme: light;
-        --bg: #f6f5f1;
-        --bg-soft: #efeee9;
-        --card: #ffffff;
-        --card2: #f1f0eb;
-        --field: #f1f0eb;
-        --text: #1c1b18;
-        --muted: #56554f;
-        --muted2: #8a8981;
-        --accent: #d96a45;
-        --accent-hover: #c75c38;
-        --accent-soft: rgba(217, 106, 69, .12);
-        --border: rgba(0, 0, 0, .1);
-        --border-strong: rgba(0, 0, 0, .18);
-        --glass-bg: rgba(255, 255, 255, .55);
-        --glass-bg-strong: rgba(255, 255, 255, .72);
-        --glass-border: rgba(0, 0, 0, .1);
-        --glass-highlight: rgba(255, 255, 255, .6);
-        --nav-bg: rgba(255, 255, 255, .72);
-        --field-bg: rgba(255, 255, 255, .62);
-        --row-bg: rgba(255, 255, 255, .62);
-        --shadow-card: 0 12px 32px rgba(0, 0, 0, .08);
-        --shadow-panel: 0 20px 50px rgba(0, 0, 0, .1);
-        --shadow-nodes: 0 16px 40px rgba(0, 0, 0, .09);
-        --shadow-toast: 0 8px 24px rgba(0, 0, 0, .18);
-        --hero-glow-1: rgba(217, 119, 87, .12);
-        --hero-glow-2: rgba(217, 119, 87, .04);
-        --blob-1: rgba(217, 119, 87, .35);
-        --blob-2: rgba(78, 207, 154, .28);
-        --blob-3: rgba(139, 108, 255, .26);
+:root[data-theme="dark"] {
+    color-scheme: dark;
+
+    --bg: #0a0a0b;
+    --surface: #111113;
+    --surface-2: #18181b;
+    --field: #0d0d0f;
+
+    --ink: #fafafa;
+    --text: #f4f4f5;
+    --text-2: #d4d4d8;
+    --muted: #a1a1aa;
+    --muted-2: #71717a;
+
+    --line: rgba(255, 255, 255, .08);
+    --line-2: rgba(255, 255, 255, .14);
+
+    --accent: #34d399;
+    --accent-strong: #10b981;
+    --accent-soft: rgba(52, 211, 153, .10);
+    --accent-line: rgba(52, 211, 153, .35);
+
+    --ok: #34d399;
+    --ok-soft: rgba(52, 211, 153, .10);
+    --bad: #f87171;
+    --bad-soft: rgba(248, 113, 113, .10);
+
+    --tag-raw-bg: rgba(245, 158, 11, .16);
+    --tag-raw-fg: #fbbf24;
+    --tag-file-bg: rgba(59, 130, 246, .18);
+    --tag-file-fg: #93c5fd;
+    --tag-repo-bg: rgba(139, 92, 246, .18);
+    --tag-repo-fg: #c4b5fd;
+    --tag-gist-bg: rgba(236, 72, 153, .18);
+    --tag-gist-fg: #f9a8d4;
+
+    --grid: rgba(255, 255, 255, .035);
+    --glow: rgba(52, 211, 153, .10);
+    --nav-bg: rgba(10, 10, 11, .82);
+    --shadow-card: 0 1px 0 rgba(255, 255, 255, .04) inset, 0 24px 50px -24px rgba(0, 0, 0, .8);
+    --shadow-pop: 0 18px 44px -16px rgba(0, 0, 0, .75);
+}
+
+/* 未显式设置 data-theme 时跟随系统 */
+@media (prefers-color-scheme: dark) {
+    :root:not([data-theme]) {
+        color-scheme: dark;
+
+        --bg: #0a0a0b;
+        --surface: #111113;
+        --surface-2: #18181b;
+        --field: #0d0d0f;
+
+        --ink: #fafafa;
+        --text: #f4f4f5;
+        --text-2: #d4d4d8;
+        --muted: #a1a1aa;
+        --muted-2: #71717a;
+
+        --line: rgba(255, 255, 255, .08);
+        --line-2: rgba(255, 255, 255, .14);
+
+        --accent: #34d399;
+        --accent-strong: #10b981;
+        --accent-soft: rgba(52, 211, 153, .10);
+        --accent-line: rgba(52, 211, 153, .35);
+
+        --ok: #34d399;
+        --ok-soft: rgba(52, 211, 153, .10);
+        --bad: #f87171;
+        --bad-soft: rgba(248, 113, 113, .10);
+
+        --tag-raw-bg: rgba(245, 158, 11, .16);
+        --tag-raw-fg: #fbbf24;
+        --tag-file-bg: rgba(59, 130, 246, .18);
+        --tag-file-fg: #93c5fd;
+        --tag-repo-bg: rgba(139, 92, 246, .18);
+        --tag-repo-fg: #c4b5fd;
+        --tag-gist-bg: rgba(236, 72, 153, .18);
+        --tag-gist-fg: #f9a8d4;
+
+        --grid: rgba(255, 255, 255, .035);
+        --glow: rgba(52, 211, 153, .10);
+        --nav-bg: rgba(10, 10, 11, .82);
+        --shadow-card: 0 1px 0 rgba(255, 255, 255, .04) inset, 0 24px 50px -24px rgba(0, 0, 0, .8);
+        --shadow-pop: 0 18px 44px -16px rgba(0, 0, 0, .75);
     }
 }

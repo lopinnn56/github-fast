@@ -1,9 +1,14 @@
 <template>
-    <!-- v4：从 App.vue 拆出的页脚静态区块。 -->
+    <!-- v4.2：页脚（新视觉，内容保留）。 -->
     <footer class="footer">
         <div class="footer-grid">
             <div class="footer-brand">
-                <p class="footer-logo">GitHub 加速</p>
+                <p class="footer-logo">
+                    <span class="footer-mark" aria-hidden="true">
+                        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M13.2 2 4 14.1h5.9L8.8 22 20 9.4h-6.3L13.2 2Z" /></svg>
+                    </span>
+                    GitHub 加速
+                </p>
                 <p>将 GitHub 链接转换为加速镜像的纯前端工具。</p>
             </div>
             <div class="footer-col">

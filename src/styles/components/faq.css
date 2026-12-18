@@ -1,39 +1,58 @@
-/* v4 拆分：来自 components.css:387-424（内容原样保留） */
-/* ---------- FAQ ---------- */
-.faq { max-width: 1120px; margin: 0 auto; }
-.faq-list { max-width: 780px; margin: 0 auto; display: flex; flex-direction: column; gap: 12px; }
-.faq-item {
-    background: var(--glass-bg);
-    border: 1px solid var(--glass-border);
-    border-radius: 14px;
-    overflow: hidden;
-    backdrop-filter: blur(var(--glass-blur)) saturate(var(--glass-sat));
-    -webkit-backdrop-filter: blur(var(--glass-blur)) saturate(var(--glass-sat));
-    box-shadow: inset 0 1px 0 var(--glass-highlight);
-    transition: border-color .2s, background-color .2s;
+/* v4.2 新界面：常见问题 */
+.faq-list {
+    border-top: 1px solid var(--line);
 }
-.faq-item[open] { border-color: rgba(217, 119, 87, .4); background: var(--glass-bg-strong); }
+
+.faq-item {
+    border-bottom: 1px solid var(--line);
+}
+
 .faq-item summary {
     list-style: none;
     cursor: pointer;
-    padding: 18px 22px;
-    font-weight: 600;
-    font-size: .98rem;
+    padding: 17px 0;
     display: flex;
     align-items: center;
     justify-content: space-between;
     gap: 14px;
+    font-size: 14.5px;
+    font-weight: 600;
+    color: var(--ink);
     user-select: none;
 }
-.faq-item summary::-webkit-details-marker { display: none; }
+
+.faq-item summary::-webkit-details-marker {
+    display: none;
+}
+
 .faq-item summary::after {
     content: '+';
-    font-size: 1.25rem;
+    font-family: var(--mono);
+    font-size: 16px;
     font-weight: 400;
-    color: var(--accent);
+    color: var(--muted-2);
     flex: none;
-    transition: transform .25s;
+    transition: transform .2s, color .2s;
 }
-.faq-item[open] summary::after { transform: rotate(45deg); }
-.faq-body { padding: 0 22px 20px; color: var(--muted); font-size: .93rem; line-height: 1.8; }
 
+.faq-item[open] summary::after {
+    transform: rotate(45deg);
+    color: var(--accent-strong);
+}
+
+.faq-body {
+    padding: 0 0 17px;
+    color: var(--muted);
+    font-size: 13.5px;
+    line-height: 1.85;
+    max-width: 780px;
+}
+
+.faq-body p + p {
+    margin-top: 8px;
+}
+
+.faq-body strong {
+    color: var(--text);
+    font-weight: 600;
+}

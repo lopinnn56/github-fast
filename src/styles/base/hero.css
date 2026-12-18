@@ -1,63 +1,245 @@
-/* v4 拆分：来自 base.css:206-267（内容原样保留） */
-/* ---------- Hero ---------- */
+/* v4.2 新界面：Hero 双栏 + 转换预览卡 */
 .hero {
-    padding: 96px 24px 88px;
-    text-align: center;
-    border-bottom: 1px solid var(--border);
+    padding: 88px 0 80px;
 }
-.hero-inner { max-width: 1120px; margin: 0 auto; }
 
-.eyebrow {
-    font-size: .78rem;
-    font-weight: 700;
-    letter-spacing: .18em;
-    text-transform: uppercase;
-    color: var(--accent);
-    margin-bottom: 18px;
+.hero-inner {
+    max-width: 1120px;
+    margin: 0 auto;
+    padding: 0 24px;
+    display: grid;
+    grid-template-columns: 1.05fr .95fr;
+    gap: 64px;
+    align-items: center;
+}
+
+.pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 5px 11px;
+    border-radius: 999px;
+    border: 1px solid var(--accent-line);
+    background: var(--accent-soft);
+    color: var(--accent-strong);
+    font-size: 12px;
+    font-weight: 500;
+}
+
+.pill-dot {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: var(--accent);
+    box-shadow: 0 0 0 3px var(--accent-soft);
 }
 
 .hero h1 {
-    font-family: var(--font-serif);
-    font-size: clamp(2.6rem, 6vw, 4.4rem);
-    font-weight: 500;
-    letter-spacing: -.015em;
-    line-height: 1.08;
-    color: var(--text);
+    margin-top: 20px;
+    font-size: clamp(44px, 5.6vw, 72px);
+    font-weight: 700;
+    letter-spacing: -.045em;
+    line-height: 1.02;
+    color: var(--ink);
 }
-@supports ((-webkit-background-clip: text) or (background-clip: text)) {
-    .hero h1 {
-        background: linear-gradient(120deg, var(--text) 0%, var(--text) 38%, var(--accent) 78%, #ffd166 100%);
-        -webkit-background-clip: text;
-        background-clip: text;
-        -webkit-text-fill-color: transparent;
-        color: transparent;
-    }
-}
-.hero-inner { position: relative; z-index: 1; }
-.hero::before {
-    content: '';
-    position: absolute;
-    inset: 0;
-    z-index: 0;
-    pointer-events: none;
-    background:
-        radial-gradient(900px 420px at 50% -8%, var(--hero-glow-1) 0%, transparent 62%),
-        radial-gradient(700px 340px at 85% 30%, var(--hero-glow-2) 0%, transparent 60%);
+
+.hero-green {
+    color: var(--accent-strong);
 }
 
 .hero-sub {
-    margin: 22px auto 0;
-    max-width: 620px;
+    margin-top: 20px;
+    max-width: 470px;
     color: var(--muted);
-    font-size: 1.12rem;
+    font-size: 16px;
     line-height: 1.75;
 }
 
 .hero-cta {
     display: flex;
-    justify-content: center;
-    gap: 14px;
-    margin-top: 34px;
-    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 28px;
 }
 
+.hero-stats {
+    display: flex;
+    gap: 36px;
+    margin-top: 40px;
+    padding-top: 22px;
+    border-top: 1px solid var(--line);
+}
+
+.hero-stats dt {
+    font-size: 26px;
+    font-weight: 700;
+    letter-spacing: -.03em;
+    color: var(--ink);
+    line-height: 1.2;
+    font-variant-numeric: tabular-nums;
+}
+
+.hero-stats dd {
+    margin-top: 2px;
+    font-size: 12px;
+    color: var(--muted);
+}
+
+/* 转换预览卡 */
+.hero-visual {
+    position: relative;
+    min-width: 0;
+}
+
+.preview-wrap {
+    position: relative;
+}
+
+.preview-wrap::before {
+    content: '';
+    position: absolute;
+    inset: -40px -30px;
+    background: radial-gradient(ellipse at 60% 40%, var(--accent-soft), transparent 70%);
+    filter: blur(20px);
+    z-index: -1;
+}
+
+.preview-card {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-card);
+    overflow: hidden;
+}
+
+.preview-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 12px 18px;
+    border-bottom: 1px solid var(--line);
+    font-family: var(--mono);
+    font-size: 10.5px;
+    letter-spacing: .08em;
+    text-transform: uppercase;
+    color: var(--muted-2);
+}
+
+.preview-live {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    color: var(--accent-strong);
+}
+
+.preview-live i {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: var(--accent);
+    box-shadow: 0 0 0 3px var(--accent-soft);
+}
+
+.preview-body {
+    padding: 20px;
+}
+
+.preview-label {
+    font-family: var(--mono);
+    font-size: 10px;
+    letter-spacing: .1em;
+    text-transform: uppercase;
+    color: var(--muted-2);
+    margin-bottom: 6px;
+}
+
+.preview-url {
+    font-family: var(--mono);
+    font-size: 11.5px;
+    line-height: 1.7;
+    color: var(--text-2);
+    word-break: break-all;
+}
+
+.preview-arrow {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin: 14px 0;
+    font-family: var(--mono);
+    font-size: 10.5px;
+    color: var(--accent-strong);
+}
+
+.preview-arrow::after {
+    content: '';
+    flex: 1;
+    height: 1px;
+    background: var(--line);
+}
+
+.preview-out {
+    position: relative;
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    background: var(--surface-2);
+    padding: 12px 14px;
+}
+
+.preview-out::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 10px;
+    bottom: 10px;
+    width: 2px;
+    border-radius: 2px;
+    background: var(--accent);
+}
+
+.preview-out .preview-url {
+    color: var(--ink);
+}
+
+.chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-top: 16px;
+}
+
+.chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 4px 9px;
+    border-radius: 999px;
+    border: 1px solid var(--line);
+    background: var(--surface);
+    font-family: var(--mono);
+    font-size: 10.5px;
+    color: var(--text-2);
+}
+
+.chip i {
+    width: 5px;
+    height: 5px;
+    border-radius: 50%;
+    background: var(--accent);
+}
+
+.chip.more {
+    color: var(--muted);
+    border-style: dashed;
+}
+
+.preview-foot {
+    display: flex;
+    justify-content: space-between;
+    gap: 10px;
+    padding: 12px 18px;
+    border-top: 1px solid var(--line);
+    font-family: var(--mono);
+    font-size: 10px;
+    color: var(--muted-2);
+    background: var(--surface);
+}

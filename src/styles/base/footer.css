@@ -1,33 +1,87 @@
-/* v4 拆分：来自 base.css:335-366（内容原样保留） */
-/* ---------- Footer ---------- */
+/* v4.2 新界面：页脚 */
 .footer {
-    border-top: 1px solid var(--border);
-    padding: 64px 24px 36px;
-    margin-top: 32px;
-    background: var(--bg-soft);
+    border-top: 1px solid var(--line);
+    padding: 44px 24px 26px;
 }
+
 .footer-grid {
     max-width: 1120px;
     margin: 0 auto;
     display: grid;
-    grid-template-columns: 2fr 1fr 1fr 1fr;
-    gap: 40px;
+    grid-template-columns: 1.6fr 1fr 1fr 1fr;
+    gap: 32px;
 }
-.footer-logo { font-weight: 700; font-size: 1.05rem; margin-bottom: 10px; }
-.footer-brand p:not(.footer-logo) { color: var(--muted); font-size: .88rem; line-height: 1.75; max-width: 260px; }
-.footer-col { display: flex; flex-direction: column; gap: 9px; }
-.footer-col-title { color: var(--text); font-weight: 600; font-size: .9rem; margin-bottom: 4px; }
-.footer-col a { color: var(--muted); text-decoration: none; font-size: .88rem; transition: color .2s; }
-.footer-col a:hover { color: var(--accent); }
-.footer-note { color: var(--muted2); font-size: .82rem; margin-top: 4px; }
+
+.footer-logo {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 14px;
+    font-weight: 700;
+    color: var(--ink);
+}
+
+.footer-mark {
+    width: 22px;
+    height: 22px;
+    border-radius: 7px;
+    display: grid;
+    place-items: center;
+    background: var(--ink);
+    color: var(--accent);
+}
+
+.footer-mark svg {
+    width: 12px;
+    height: 12px;
+}
+
+.footer-brand p {
+    margin-top: 8px;
+    font-size: 12.5px;
+    color: var(--muted);
+    max-width: 240px;
+}
+
+.footer-col {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+}
+
+.footer-col-title {
+    font-family: var(--mono);
+    font-size: 10px;
+    letter-spacing: .1em;
+    text-transform: uppercase;
+    color: var(--muted-2);
+    margin-bottom: 2px;
+}
+
+.footer-col a {
+    font-size: 12.5px;
+    color: var(--muted);
+    width: fit-content;
+    transition: color .16s;
+}
+
+.footer-col a:hover {
+    color: var(--ink);
+}
+
+.footer-note {
+    font-size: 11.5px;
+    color: var(--muted-2);
+}
+
 .footer-bottom {
     max-width: 1120px;
-    margin: 44px auto 0;
-    padding-top: 24px;
-    border-top: 1px solid var(--border);
-    text-align: center;
-    color: var(--muted2);
-    font-size: .8rem;
+    margin: 30px auto 0;
+    padding-top: 16px;
+    border-top: 1px solid var(--line);
+    display: flex;
+    justify-content: space-between;
+    gap: 16px;
+    font-size: 11.5px;
+    color: var(--muted-2);
 }
-.footer-os { margin-top: 6px; }
-

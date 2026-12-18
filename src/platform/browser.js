@@ -42,6 +42,11 @@ export function createBrowserPlatform(overrides = {}) {
         location: pick(overrides, 'location', () => readGlobal('location') || null),
         history: pick(overrides, 'history', () => readGlobal('history') || null),
         fetchFn: pick(overrides, 'fetchFn', () => (typeof fetch !== 'undefined' ? fetch : null)),
+        document: pick(overrides, 'document', () => readGlobal('document') || null),
+        matchMedia: pick(overrides, 'matchMedia', () => {
+            const fn = readGlobal('matchMedia');
+            return typeof fn === 'function' ? fn.bind(globalThis) : null;
+        }),
         timers: pick(overrides, 'timers', () => ({
             setTimer: (...args) => setTimeout(...args),
             clearTimer: (...args) => clearTimeout(...args)

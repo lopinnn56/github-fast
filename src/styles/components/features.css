@@ -1,44 +1,66 @@
-/* v4 拆分：来自 components.css:1-43（内容原样保留） */
-/* 组件层：特性卡片 / 工具面板 / 结果区 / 节点管理 / FAQ / 响应式 */
-
-/* ---------- Feature grid ---------- */
+/* v4.2 新界面：使用方式卡片 */
 .feature-grid {
     display: grid;
     grid-template-columns: repeat(3, 1fr);
-    gap: 20px;
-    max-width: 1120px;
-    margin: 0 auto;
+    gap: 16px;
 }
+
 .feature-card {
-    background: var(--glass-bg);
-    border: 1px solid var(--glass-border);
-    border-radius: var(--radius-lg);
-    padding: 30px 28px;
-    backdrop-filter: blur(var(--glass-blur)) saturate(var(--glass-sat));
-    -webkit-backdrop-filter: blur(var(--glass-blur)) saturate(var(--glass-sat));
-    box-shadow: var(--shadow-card), inset 0 1px 0 var(--glass-highlight);
-    transition: border-color .25s, transform .25s, background-color .25s;
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    padding: 22px;
+    transition: transform .2s ease, box-shadow .2s ease, border-color .2s ease;
 }
+
 .feature-card:hover {
-    border-color: rgba(217, 119, 87, .45);
-    background: var(--glass-bg-strong);
-    transform: translateY(-3px);
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-card);
+    border-color: var(--line-2);
 }
+
+.feature-num {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 30px;
+    height: 30px;
+    border-radius: 9px;
+    background: var(--accent-soft);
+    color: var(--accent-strong);
+    font-family: var(--mono);
+    font-size: 11px;
+    font-weight: 600;
+    margin-bottom: 14px;
+}
+
 .feature-card h3 {
-    font-family: var(--font-serif);
-    font-size: 1.3rem;
-    font-weight: 500;
-    margin-bottom: 10px;
+    font-size: 15px;
+    font-weight: 700;
+    color: var(--ink);
+    margin-bottom: 6px;
 }
-.feature-card p { color: var(--muted); font-size: .95rem; line-height: 1.7; }
-.feature-card code, .faq-body code, .hint code {
-    font-family: var(--font-mono);
-    font-size: .82em;
-    background: var(--field);
-    border: 1px solid var(--border);
-    color: var(--ok);
-    padding: 1px 6px;
+
+.feature-card p {
+    color: var(--muted);
+    font-size: 13.5px;
+    line-height: 1.75;
+}
+
+.feature-card code,
+.faq-body code,
+.hint code {
+    font-family: var(--mono);
+    font-size: .88em;
+    background: var(--surface-2);
+    border: 1px solid var(--line);
+    color: var(--text-2);
+    padding: 1px 5px;
     border-radius: 5px;
 }
-.feature-card em, .faq-body em { color: var(--accent); font-style: normal; }
 
+.feature-card em,
+.faq-body em {
+    color: var(--accent-strong);
+    font-style: normal;
+}

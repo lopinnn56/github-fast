@@ -1,25 +1,34 @@
-/* v4 拆分：来自 base.css:383-406（内容原样保留） */
-/* ---------- Back to top ---------- */
+/* v4.2 新界面：返回顶部 */
 .back-top {
     position: fixed;
     right: 20px;
     bottom: 24px;
     z-index: 50;
-    width: 44px;
-    height: 44px;
+    width: 40px;
+    height: 40px;
+    display: grid;
+    place-items: center;
     border-radius: 50%;
-    border: 1px solid var(--glass-border);
-    background: var(--glass-bg-strong);
-    color: var(--text);
-    font-size: 1.05rem;
+    border: 1px solid var(--line-2);
+    background: var(--surface);
+    color: var(--text-2);
+    font-size: 15px;
     line-height: 1;
     cursor: pointer;
-    backdrop-filter: blur(10px);
-    -webkit-backdrop-filter: blur(10px);
-    box-shadow: var(--shadow-card), inset 0 1px 0 var(--glass-highlight);
-    transition: opacity .3s ease, transform .3s ease, border-color .2s, color .2s;
+    box-shadow: var(--shadow-card);
+    transition: opacity .25s ease, transform .25s ease, border-color .18s, color .18s;
 }
-.back-top:not([hidden]) { animation: rise .3s ease both; }
-.back-top:hover { border-color: var(--accent); color: var(--accent); transform: translateY(-2px); }
-.back-top:active { transform: translateY(0); }
 
+.back-top:not([hidden]) {
+    animation: rise .3s ease both;
+}
+
+.back-top:hover {
+    border-color: var(--ink);
+    color: var(--ink);
+    transform: translateY(-2px);
+}
+
+.back-top:active {
+    transform: translateY(0);
+}

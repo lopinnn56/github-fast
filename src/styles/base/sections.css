@@ -1,15 +1,49 @@
-/* v4 拆分：来自 base.css:321-334（内容原样保留） */
-/* ---------- Sections ---------- */
-main > section { padding: 92px 24px; }
-main > section + section { border-top: 1px solid var(--border); }
-
-.section-head { text-align: center; max-width: 680px; margin: 0 auto 56px; }
-.section-head h2 {
-    font-family: var(--font-serif);
-    font-size: clamp(1.9rem, 4vw, 2.7rem);
-    font-weight: 500;
-    letter-spacing: -.01em;
-    line-height: 1.15;
+/* v4.2 新界面：区块与标题 */
+.section {
+    max-width: 1120px;
+    margin: 0 auto;
+    padding: 84px 24px;
 }
-.section-desc { margin-top: 14px; color: var(--muted); font-size: 1.02rem; }
 
+.container {
+    min-width: 0;
+}
+
+.section-head {
+    max-width: 640px;
+    margin-bottom: 32px;
+}
+
+.eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-family: var(--mono);
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: .12em;
+    text-transform: uppercase;
+    color: var(--accent-strong);
+    margin-bottom: 10px;
+}
+
+.eyebrow-dot {
+    width: 16px;
+    height: 1px;
+    background: var(--accent);
+}
+
+.section-head h2 {
+    font-size: clamp(26px, 3vw, 34px);
+    font-weight: 700;
+    letter-spacing: -.035em;
+    line-height: 1.15;
+    color: var(--ink);
+}
+
+.section-desc {
+    margin-top: 10px;
+    color: var(--muted);
+    font-size: 14.5px;
+    line-height: 1.75;
+}

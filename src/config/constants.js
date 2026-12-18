@@ -6,7 +6,7 @@
  * 现在统一在此声明，各业务模块只做 `export const X = LIMITS.x` 的兼容再导出。
  */
 
-export const APP_VERSION = '4.1.0';
+export const APP_VERSION = '4.2.0';
 
 /** 浏览器持久化键。改动会破坏老用户数据，务必保持值不变。 */
 export const STORAGE_KEYS = Object.freeze({
@@ -17,7 +17,8 @@ export const STORAGE_KEYS = Object.freeze({
     releaseCachePrefix: 'github-fast:release:',
     releaseToken: 'github-fast:gh-token',
     healthAuto: 'gh_accel_health_auto',
-    healthLastRun: 'gh_accel_health_last_run'
+    healthLastRun: 'gh_accel_health_last_run',
+    theme: 'gh_accel_theme'
 });
 
 /** 各种上限 / 超时 / 分页参数。 */

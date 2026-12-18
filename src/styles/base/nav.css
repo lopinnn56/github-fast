@@ -1,39 +1,102 @@
-/* v4 拆分：来自 base.css:100-137（内容原样保留） */
-/* ---------- Nav ---------- */
+/* v4.2 新界面：顶部导航 */
 .nav {
     position: sticky;
     top: 0;
     z-index: 50;
     background: var(--nav-bg);
-    backdrop-filter: blur(14px);
-    -webkit-backdrop-filter: blur(14px);
-    border-bottom: 1px solid var(--border);
-    transition: box-shadow .3s ease, background-color .3s ease;
+    backdrop-filter: blur(16px) saturate(160%);
+    -webkit-backdrop-filter: blur(16px) saturate(160%);
+    border-bottom: 1px solid var(--line);
+    transition: box-shadow .25s ease;
 }
+
 .nav.scrolled {
-    background: var(--nav-bg);
-    box-shadow: 0 10px 30px rgba(0, 0, 0, .28);
+    box-shadow: 0 8px 24px -18px rgba(0, 0, 0, .35);
 }
+
 .nav-inner {
     max-width: 1120px;
     margin: 0 auto;
-    padding: 0 20px;
+    padding: 0 24px;
     height: 60px;
     display: flex;
     align-items: center;
-    gap: 18px;
-    transition: height .3s ease;
+    gap: 20px;
 }
-.nav.scrolled .nav-inner { height: 52px; }
+
 .nav-logo {
     display: inline-flex;
     align-items: center;
-    gap: 8px;
-    text-decoration: none;
-    color: var(--text);
-    font-weight: 600;
-    font-size: .95rem;
+    gap: 9px;
+    font-weight: 700;
+    font-size: 14.5px;
+    letter-spacing: -.02em;
+    color: var(--ink);
 }
-.nav-logo-text { flex: 1; }
-.btn-nav.btn-primary { margin-left: auto; flex: none; padding: 6px 14px; font-size: .82rem; border-radius: 8px; }
 
+.nav-mark {
+    width: 28px;
+    height: 28px;
+    border-radius: 8px;
+    display: grid;
+    place-items: center;
+    background: var(--ink);
+    color: var(--accent);
+}
+
+.nav-mark svg {
+    width: 15px;
+    height: 15px;
+}
+
+.nav-logo-text {
+    white-space: nowrap;
+}
+
+.nav-links {
+    display: flex;
+    gap: 2px;
+    margin-left: 10px;
+}
+
+.nav-links a {
+    padding: 6px 11px;
+    border-radius: 8px;
+    font-size: 13px;
+    color: var(--muted);
+    transition: color .18s, background .18s;
+}
+
+.nav-links a:hover {
+    color: var(--ink);
+    background: var(--surface-2);
+}
+
+.nav-actions {
+    margin-left: auto;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.theme-toggle {
+    width: 32px;
+    height: 32px;
+    display: grid;
+    place-items: center;
+    border-radius: 9px;
+    border: 1px solid var(--line-2);
+    background: var(--surface);
+    color: var(--muted);
+    transition: color .18s, border-color .18s;
+}
+
+.theme-toggle:hover {
+    color: var(--ink);
+    border-color: var(--ink);
+}
+
+.theme-toggle svg {
+    width: 15px;
+    height: 15px;
+}

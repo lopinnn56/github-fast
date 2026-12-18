@@ -20,6 +20,7 @@ import { createReleaseResolverStore } from '../composables/useReleaseResolver.js
 import { createCopyStore } from '../composables/useCopy.js';
 import { createNodeHealthStore } from '../composables/useNodeHealth.js';
 import { createAutoPruneStore } from '../composables/useAutoPrune.js';
+import { createThemeStore } from '../composables/useTheme.js';
 
 /**
  * @param {object} [opts]
@@ -28,7 +29,7 @@ import { createAutoPruneStore } from '../composables/useAutoPrune.js';
  *   platform: object, gateway: object, urlState: object,
  *   toast: object, mode: object, nodes: object, speedTest: object,
  *   converter: object, releaseResolver: object, copy: object,
- *   nodeHealth: object, autoPrune: object
+ *   nodeHealth: object, autoPrune: object, theme: object
  * }}
  */
 export function createAppContext({ platform = null } = {}) {
@@ -59,8 +60,15 @@ export function createAppContext({ platform = null } = {}) {
     const nodeHealth = createNodeHealthStore({ storage: p.localStorage, fetchFn: p.fetchFn });
     const autoPrune = createAutoPruneStore({ health: nodeHealth, nodes, toast });
 
+    // 5) 主题（明 / 暗 / 跟随系统）
+    const theme = createThemeStore({
+        storage: p.localStorage,
+        matchMedia: p.matchMedia,
+        root: p.document ? p.document.documentElement : null
+    });
+
     return {
         platform: p, gateway, urlState, toast, mode, nodes, speedTest,
-        converter, releaseResolver, copy, nodeHealth, autoPrune
+        converter, releaseResolver, copy, nodeHealth, autoPrune, theme
     };
 }
