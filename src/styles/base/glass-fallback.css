@@ -1,6 +1,6 @@
-/* v4.3 工程控制台：不支持 backdrop-filter 时的降级 */
+/* v4.4 新界面：不支持 backdrop-filter 时的降级 */
 @supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
-    .nav {
-        background: var(--bg);
+    .nav-inner {
+        background: var(--surface);
     }
 }

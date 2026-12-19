@@ -1,23 +1,21 @@
-/* v4.3 工程控制台：返回顶部 */
+/* v4.4 新界面：白纸片返回顶部圆钮 */
 .back-top {
     position: fixed;
-    right: 20px;
+    right: 22px;
     bottom: 24px;
     z-index: 50;
-    width: 36px;
-    height: 36px;
+    width: 42px;
+    height: 42px;
     display: grid;
     place-items: center;
-    border-radius: var(--radius-sm);
-    border: 1px solid var(--line-2);
+    border-radius: 50%;
     background: var(--surface);
-    color: var(--text-2);
-    font-family: var(--mono);
-    font-size: 13px;
+    color: var(--ink);
+    font-size: 15px;
     line-height: 1;
     cursor: pointer;
-    box-shadow: var(--shadow-card);
-    transition: opacity .25s ease, transform .25s ease, border-color .18s, color .18s;
+    box-shadow: var(--shadow-capsule);
+    transition: transform .25s ease, box-shadow .25s ease;
 }
 
 .back-top:not([hidden]) {
@@ -25,9 +23,8 @@
 }
 
 .back-top:hover {
-    border-color: var(--accent);
-    color: var(--accent-strong);
-    background: var(--accent-soft);
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-lift);
 }
 
 .back-top:active {

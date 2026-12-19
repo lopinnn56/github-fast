@@ -102,10 +102,10 @@
   | 容器 | `src/app/context.js` · `createAppContext.js` | `createApp()` 时按依赖顺序构造全部 store，一次 `provide`，组件通过 `inject` 取同一实例 |
   | 纯函数 | `src/lib/` | 链接解析、节点存储、节点健康判定（`node-health.js`）、Release 纯函数（`releases-core.js`）、剪贴板、URL 状态、滚动动效；无 Vue 依赖，可直接 Node 单测 |
   | Store | `src/composables/` | 每个 composable 仅导出 `createXxxStore(依赖)` 纯工厂 + `useXxx()` 容器取用薄封装；无模块级单例 |
-  | UI | `src/components/` · `src/styles/` | 展示组件与按模块拆分的样式（v4.3 工程控制台界面：深石墨 + 信号绿，路由控制台 Hero，节点状态表，明暗主题切换） |
+  | UI | `src/components/` · `src/styles/` | 展示组件与按模块拆分的样式（v4.4 新界面：雾面渐变画布 + 无边框白色纸片 + 「粗体 \| 细体」管道对 + 悬浮胶囊导航，明暗主题切换；设计令牌见根目录 `DESIGN.md`） |
 
 - **依赖注入容器**：`createAppContext({ platform })` 显式构造 `gateway → urlState → toast → mode → nodes → speedTest → converter → releaseResolver → copy → nodeHealth → autoPrune → theme`，`releaseResolver` 直接拿到注入的 `converter`（v3.1 里它内部偷偷调 `useConverter()` 的隐藏单例耦合已消除），`copy` 把三处重复的「复制 + Toast」收敛为一份 store；
-- **界面（v4.3）**：工程控制台风格，深石墨底 + 信号绿 + 1px 细线，路由控制台 Hero、终端式转换台与节点状态表；Inter + JetBrains Mono，等宽标签、状态灯、测速徽章与节点编号；`useTheme` 管理 `system / light / dark` 三种主题（`<html data-theme>` + `prefers-color-scheme` 回退），选择持久化在 `localStorage`；
+- **界面（v4.4）**：采用 Stringers 设计体系 Cobalt Pipe 的视觉 DNA 并做 Web 适配 —— 雾面渐变画布（暖纸白 → 浅薄荷）、无边框白色纸片（柔绿投影）、「粗体 \| 细体」竖线管道对（结果行 / 节点行 / 指标）、悬浮白色胶囊导航、翡翠绿单一强调色、墨黑胶囊主按钮；全站 Inter + JetBrains Mono，大号粗黑标题与细体序号；`useTheme` 管理 `system / light / dark` 三种主题（`<html data-theme>` + `prefers-color-scheme` 回退），选择持久化在 `localStorage`；完整设计规范见 `DESIGN.md`；
 - **节点健康检查**：`useNodeHealth`（探测 + 判定，多轮采样、内容铁证校验、网络错误判 unknown 保守保留）与 `useAutoPrune`（编排剔除 + 提示 + 6 小时节流）分层，`useNodes.pruneByVerdicts` 只负责删；`pruneUnhealthy` 带护栏，剔除后至少保留 `healthMinKeep`（默认 3）个节点，不会把列表清空；
 - **测试**：`tests/` 使用 Node 内置 `node:test` 运行器（零额外依赖），覆盖纯函数、Store 工厂、平台适配层、容器注入、复制 store、主题切换与节点健康/自动剔除编排，当前 **175 个用例**；容器外调用 `useXxx()` 会惰性构造兼容作用域，因此不需要 mock 浏览器全局即可跑测试；
 - **隐私友好**：不发送你的链接到任何服务器（节点测速为浏览器直连节点本身），不记录、不缓存；

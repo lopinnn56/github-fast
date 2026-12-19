@@ -54,15 +54,6 @@ const badgeClass = computed(function () {
     if (!r) return [];
     return [r.ok ? 's-ok' : 's-bad'];
 });
-const statusClass = computed(function () {
-    const r = result.value;
-    if (!r) return 'idle';
-    return r.ok ? 'ok' : 'bad';
-});
-const indexLabel = computed(function () {
-    const n = String(props.index + 1).padStart(2, '0');
-    return props.listType === 'pinned' ? 'P' + n : n;
-});
 const badgeText = computed(function () {
     const r = result.value;
     if (!r) return '';
@@ -106,13 +97,12 @@ function togglePin() {
     <li class="node-row" :class="{ dragging }" draggable="true" :data-prefix="node.prefix"
         @dragstart="emit('drag-start')" @dragend="emit('drag-end')"
         @dragover.prevent @drop.prevent="emit('drop-row')">
-        <span class="n-index" aria-hidden="true">{{ indexLabel }}</span>
         <div class="n-info">
-            <span class="n-dot" :class="statusClass" aria-hidden="true"></span>
             <button type="button" class="n-name" :title="'点击复制加速主页：' + node.name"
                     @click="copyHome">{{ node.name }}</button>
-            <span class="n-speed" :class="[...badgeClass, { bump: justUpdated }]" :title="badgeTitle">{{ badgeText }}</span>
+            <span class="n-pipe" aria-hidden="true"></span>
             <span class="n-host">{{ hostLine }}</span>
+            <span class="n-speed" :class="[...badgeClass, { bump: justUpdated }]" :title="badgeTitle">{{ badgeText }}</span>
         </div>
         <div class="n-actions">
             <button v-if="listType === 'main'" type="button" class="n-mini"

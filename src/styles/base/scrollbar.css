@@ -1,4 +1,4 @@
-/* v4.3 工程控制台：细滚动条 */
+/* v4.4 新界面：细滚动条 */
 * {
     scrollbar-width: thin;
     scrollbar-color: var(--line-2) transparent;
@@ -15,10 +15,12 @@
 
 ::-webkit-scrollbar-thumb {
     background: var(--line-2);
-    border: 2px solid var(--bg);
+    border: 3px solid transparent;
+    background-clip: content-box;
     border-radius: 999px;
 }
 
 ::-webkit-scrollbar-thumb:hover {
     background: var(--muted-2);
+    background-clip: content-box;
 }

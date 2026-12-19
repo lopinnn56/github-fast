@@ -1,4 +1,4 @@
-/* v4.3 工程控制台：基础重置 */
+/* v4.4 新界面（Cobalt Pipe Web 适配）：基础重置 */
 *,
 *::before,
 *::after {
@@ -7,14 +7,14 @@
 
 html {
     scroll-behavior: smooth;
-    scroll-padding-top: 76px;
+    scroll-padding-top: 86px;
     -webkit-text-size-adjust: 100%;
 }
 
 body {
     margin: 0;
     min-height: 100vh;
-    background: var(--bg);
+    background: var(--bg-1);
     color: var(--text);
     font-family: var(--sans);
     font-size: 15px;

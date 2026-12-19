@@ -1,4 +1,4 @@
-/* v4.3 工程控制台：通用关键帧 */
+/* v4.4 新界面：通用关键帧 */
 @keyframes rise {
     from {
         opacity: 0;
@@ -40,16 +40,5 @@
 
     100% {
         transform: scale(1);
-    }
-}
-
-@keyframes signal-pulse {
-    0%,
-    100% {
-        box-shadow: 0 0 0 0 var(--accent-soft);
-    }
-
-    50% {
-        box-shadow: 0 0 0 4px transparent;
     }
 }

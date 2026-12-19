@@ -1,8 +1,8 @@
-/* v4.3 工程控制台：响应式 */
+/* v4.4 新界面：响应式 */
 @media (max-width: 920px) {
     .hero-inner {
         grid-template-columns: 1fr;
-        gap: 40px;
+        gap: 44px;
     }
 
     .feature-grid {
@@ -10,7 +10,18 @@
     }
 
     .feature-card {
-        border-top-color: var(--line);
+        padding: 26px 0;
+        border-left: 0;
+        border-top: 1px solid var(--line);
+    }
+
+    .feature-card:first-child {
+        border-top: 0;
+        padding-top: 6px;
+    }
+
+    .feature-card:last-child {
+        padding-bottom: 6px;
     }
 
     .footer-grid {
@@ -20,13 +31,24 @@
     .nav-links {
         display: none;
     }
-
-    .nav-status {
-        display: none;
-    }
 }
 
 @media (max-width: 600px) {
+    .nav {
+        top: 10px;
+        padding: 0 10px;
+    }
+
+    .nav-inner {
+        height: 52px;
+        padding: 0 6px 0 12px;
+        gap: 10px;
+    }
+
+    .nav-repo {
+        display: none;
+    }
+
     .section {
         padding: 60px 18px;
     }
@@ -40,19 +62,12 @@
     }
 
     .hero-stats {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-        row-gap: 14px;
+        gap: 18px;
+        flex-wrap: wrap;
     }
 
-    .hero-stat:nth-child(2) {
-        border-right: 0;
-        padding-right: 0;
-    }
-
-    .hero-stat:nth-child(3),
-    .hero-stat:nth-child(4) {
-        padding-top: 12px;
-        border-top: 1px solid var(--line);
+    .hero-stats dt {
+        font-size: 26px;
     }
 
     .input-row {
@@ -76,46 +91,44 @@
         justify-content: space-between;
     }
 
+    .result-item {
+        flex-wrap: wrap;
+        row-gap: 6px;
+    }
+
+    .result-item .ri-name {
+        max-width: 120px;
+    }
+
     .node-row {
-        grid-template-columns: 24px minmax(0, 1fr) auto;
+        flex-wrap: wrap;
         row-gap: 6px;
     }
 
     .node-row .n-info {
-        flex-wrap: wrap;
-        row-gap: 4px;
-    }
-
-    .node-row .n-actions {
-        margin-left: 0;
-        flex-wrap: wrap;
-        justify-content: flex-end;
+        flex: 1 1 100%;
     }
 
     .node-row .n-host {
         display: none;
     }
 
+    .node-row .n-actions {
+        margin-left: 0;
+    }
+
     .tool-panel,
     .nodes-card {
-        padding: 18px;
-    }
-
-    .tool-panel {
-        padding: 0;
-    }
-
-    .tool-panel-body {
-        padding: 18px;
-    }
-
-    .node-table-head {
-        display: none;
+        padding: 20px;
     }
 
     .health-actions {
         width: 100%;
         justify-content: space-between;
+    }
+
+    .float-badge {
+        display: none;
     }
 
     .footer-grid {

@@ -1,8 +1,8 @@
-/* v4.3 工程控制台：区块与标题 */
+/* v4.4 新界面：区块与粗黑标题（序号内嵌，不做 kicker 堆叠） */
 .section {
-    max-width: 1180px;
+    max-width: 1120px;
     margin: 0 auto;
-    padding: 72px 24px;
+    padding: 88px 24px;
 }
 
 .container {
@@ -10,44 +10,34 @@
 }
 
 .section-head {
-    max-width: 680px;
-    margin-bottom: 28px;
-    padding-left: 16px;
-    border-left: 2px solid var(--accent-line);
-}
-
-.eyebrow {
-    display: inline-flex;
-    align-items: center;
-    gap: 7px;
-    font-family: var(--mono);
-    font-size: 10px;
-    font-weight: 500;
-    letter-spacing: .1em;
-    text-transform: uppercase;
-    color: var(--accent-strong);
-    margin-bottom: 9px;
-}
-
-.eyebrow-dot {
-    width: 6px;
-    height: 6px;
-    border-radius: 1px;
-    background: var(--accent);
-    box-shadow: 0 0 0 3px var(--accent-soft);
+    max-width: 720px;
+    margin-bottom: 38px;
 }
 
 .section-head h2 {
-    font-size: clamp(26px, 3vw, 36px);
-    font-weight: 700;
+    display: flex;
+    align-items: baseline;
+    gap: 14px;
+    font-size: clamp(30px, 3.6vw, 44px);
+    font-weight: 800;
     letter-spacing: -.04em;
-    line-height: 1.1;
+    line-height: 1.05;
     color: var(--ink);
 }
 
+.sec-index {
+    font-family: var(--mono);
+    font-size: .34em;
+    font-weight: 500;
+    letter-spacing: .02em;
+    color: var(--accent-strong);
+    flex: none;
+}
+
 .section-desc {
-    margin-top: 10px;
+    margin-top: 14px;
     color: var(--muted);
-    font-size: 14px;
+    font-size: 15px;
     line-height: 1.75;
+    max-width: 620px;
 }

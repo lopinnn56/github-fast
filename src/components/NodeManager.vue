@@ -59,7 +59,7 @@ function onReset() {
 }
 
 const countLine = computed(function () {
-    return 'NODE POOL / 共 ' + total.value + ' 个节点 · 置顶 ' + pinned.value.length + ' 个 · 点击节点名复制加速主页';
+    return '共 ' + total.value + ' 个节点（置顶 ' + pinned.value.length + '）· 点击节点名复制加速主页';
 });
 </script>
 
@@ -74,12 +74,6 @@ const countLine = computed(function () {
     </div>
 
     <NodeHealthPanel />
-
-    <div class="node-table-head" aria-hidden="true">
-        <span>#</span>
-        <span>NODE / ENDPOINT</span>
-        <span>LATENCY / ACTIONS</span>
-    </div>
 
     <div class="pinned-head" :hidden="!pinned.length">
         <span class="pinned-title">置顶队列</span>

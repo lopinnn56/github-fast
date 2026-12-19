@@ -1,5 +1,5 @@
 <script setup>
-// 应用外壳（v4.3 工程控制台）：只负责编排区块与全局效果；静态内容拆到各 Site* / Section 组件。
+// 应用外壳（v4.3 新界面）：只负责编排区块与全局效果；静态内容拆到各 Site* / Section 组件。
 // 所有 store 经 installAppContext() 注入，useXxx() 只是取容器实例的薄封装。
 import { onBeforeUnmount, onMounted } from 'vue';
 import { useConverter } from './composables/useConverter.js';
@@ -39,7 +39,6 @@ onBeforeUnmount(function () {
 
 <template>
     <div class="bg" aria-hidden="true">
-        <div class="bg-grid"></div>
         <div class="bg-glow"></div>
     </div>
     <a class="skip-link" href="#main">跳到主要内容</a>
@@ -50,19 +49,12 @@ onBeforeUnmount(function () {
         <section id="tool" class="section tool" aria-labelledby="toolTitle">
             <div class="container">
                 <div class="section-head">
-                    <p class="eyebrow"><span class="eyebrow-dot" aria-hidden="true"></span>01 / WORKSPACE</p>
-                    <h2 id="toolTitle">开始加速</h2>
-                    <p class="section-desc">粘贴 GitHub 链接，路由到可用镜像节点。转换完全在本地完成，支持单条与批量。</p>
+                    <h2 id="toolTitle"><span class="sec-index" aria-hidden="true">01</span>开始加速</h2>
+                    <p class="section-desc">粘贴 GitHub 链接，一键转换为加速镜像。转换完全在本地完成，支持单条与批量。</p>
                 </div>
 
                 <div class="tool-panel">
-                    <div class="tool-console-bar">
-                        <span class="console-path">~/github-fast <span>/ convert</span></span>
-                        <span class="console-status"><i aria-hidden="true"></i>READY</span>
-                    </div>
-                    <div class="tool-panel-body">
-                        <ConverterPanel />
-                    </div>
+                    <ConverterPanel />
                 </div>
             </div>
         </section>
@@ -72,9 +64,8 @@ onBeforeUnmount(function () {
         <section id="nodes" class="section nodes" aria-labelledby="nodesTitle">
             <div class="container">
                 <div class="section-head">
-                    <p class="eyebrow"><span class="eyebrow-dot" aria-hidden="true"></span>03 / NODE POOL</p>
-                    <h2 id="nodesTitle">加速节点</h2>
-                    <p class="section-desc">公开社区镜像。测速可检测节点可用性与延迟，失效节点会被标记；可置顶、拖拽或用 ↑↓ 排序、删除。</p>
+                    <h2 id="nodesTitle"><span class="sec-index" aria-hidden="true">03</span>加速节点</h2>
+                    <p class="section-desc">公开社区镜像，点击「测速」可检测节点可用性与延迟，超时 / 不可达节点会标记 ✕；可置顶、拖拽或用 ↑↓ 排序、删除。</p>
                 </div>
 
                 <div class="nodes-card">

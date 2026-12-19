@@ -1,48 +1,50 @@
-/* v4.3 工程控制台：顶部导航 */
+/* v4.4 新界面：悬浮白色胶囊导航（Cobalt Pipe 的「漂浮胶囊」） */
 .nav {
     position: sticky;
-    top: 0;
-    z-index: 50;
-    background: var(--nav-bg);
-    backdrop-filter: blur(14px) saturate(150%);
-    -webkit-backdrop-filter: blur(14px) saturate(150%);
-    border-bottom: 1px solid var(--line);
-    transition: box-shadow .2s ease, border-color .2s ease;
-}
-
-.nav.scrolled {
-    border-bottom-color: var(--line-2);
-    box-shadow: 0 10px 30px -24px rgba(0, 0, 0, .55);
+    top: 14px;
+    z-index: 60;
+    padding: 0 16px;
+    pointer-events: none;
 }
 
 .nav-inner {
-    max-width: 1180px;
+    pointer-events: auto;
+    max-width: 1080px;
     margin: 0 auto;
-    padding: 0 24px;
-    height: 64px;
+    height: 56px;
+    padding: 0 8px 0 16px;
     display: flex;
     align-items: center;
     gap: 18px;
+    border-radius: var(--radius-pill);
+    background: var(--nav-bg);
+    backdrop-filter: blur(18px) saturate(160%);
+    -webkit-backdrop-filter: blur(18px) saturate(160%);
+    box-shadow: var(--shadow-capsule);
+    transition: box-shadow .25s ease, transform .25s ease;
+}
+
+.nav.scrolled .nav-inner {
+    box-shadow: var(--shadow-lift);
 }
 
 .nav-logo {
     display: inline-flex;
     align-items: center;
-    gap: 10px;
+    gap: 9px;
     font-weight: 700;
     font-size: 14px;
-    letter-spacing: -.02em;
+    letter-spacing: -.01em;
     color: var(--ink);
 }
 
 .nav-mark {
-    width: 30px;
-    height: 30px;
-    border-radius: var(--radius-sm);
-    border: 1px solid var(--accent-line);
+    width: 28px;
+    height: 28px;
+    border-radius: 9px;
     display: grid;
     place-items: center;
-    background: var(--accent-soft);
+    background: var(--ink);
     color: var(--accent);
 }
 
@@ -55,59 +57,30 @@
     white-space: nowrap;
 }
 
-.nav-status {
-    display: inline-flex;
-    align-items: center;
-    gap: 6px;
-    margin-left: 4px;
-    padding: 3px 7px;
-    border: 1px solid var(--line);
-    border-radius: var(--radius-sm);
-    background: var(--surface);
-    color: var(--muted-2);
-    font-family: var(--mono);
-    font-size: 9px;
-    font-weight: 500;
-    letter-spacing: .08em;
-    line-height: 1.2;
-}
-
-.nav-status i {
-    width: 5px;
-    height: 5px;
-    border-radius: 1px;
-    background: var(--accent);
-    box-shadow: 0 0 0 2px var(--accent-soft);
-}
-
 .nav-links {
     display: flex;
-    gap: 0;
-    margin-left: 8px;
+    gap: 2px;
+    margin-left: 6px;
 }
 
 .nav-links a {
-    padding: 6px 10px;
-    border: 1px solid transparent;
-    border-radius: var(--radius-sm);
-    font-family: var(--mono);
-    font-size: 10.5px;
-    letter-spacing: .02em;
+    padding: 7px 12px;
+    border-radius: var(--radius-pill);
+    font-size: 13px;
     color: var(--muted);
-    transition: color .16s, border-color .16s, background .16s;
+    transition: color .18s, background .18s;
 }
 
 .nav-links a:hover {
     color: var(--ink);
-    border-color: var(--line);
-    background: var(--surface-2);
+    background: var(--well-2);
 }
 
 .nav-actions {
     margin-left: auto;
     display: flex;
     align-items: center;
-    gap: 8px;
+    gap: 4px;
 }
 
 .theme-toggle {
@@ -115,20 +88,35 @@
     height: 34px;
     display: grid;
     place-items: center;
-    border-radius: var(--radius-sm);
-    border: 1px solid var(--line-2);
-    background: transparent;
+    border-radius: 50%;
     color: var(--muted);
-    transition: color .16s, border-color .16s, background .16s;
+    transition: color .18s, background .18s;
 }
 
 .theme-toggle:hover {
-    color: var(--accent-strong);
-    border-color: var(--accent);
-    background: var(--accent-soft);
+    color: var(--ink);
+    background: var(--well-2);
 }
 
 .theme-toggle svg {
-    width: 15px;
-    height: 15px;
+    width: 16px;
+    height: 16px;
+}
+
+.nav-repo {
+    box-shadow: none;
+    background: transparent;
+    color: var(--muted);
+    font-weight: 500;
+}
+
+.nav-repo:hover {
+    background: var(--well-2);
+    color: var(--ink);
+    transform: none;
+    box-shadow: none;
+}
+
+.btn-nav {
+    flex: none;
 }

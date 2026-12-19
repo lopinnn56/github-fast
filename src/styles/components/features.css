@@ -1,52 +1,51 @@
-/* v4.3 工程控制台：三步 Runbook */
+/* v4.4 新界面：使用方式 —— 编辑部式三栏，大号细体序号 + 竖线分隔 */
 .feature-grid {
     display: grid;
     grid-template-columns: repeat(3, 1fr);
-    gap: 1px;
-    border: 1px solid var(--line);
-    background: var(--line);
+    gap: 0;
 }
 
 .feature-card {
-    background: var(--surface);
-    border: 0;
-    border-top: 2px solid transparent;
-    padding: 22px;
-    transition: background .18s ease, border-color .18s ease;
+    padding: 6px 32px;
+    border-left: 1px solid var(--line);
 }
 
-.feature-card:hover {
-    background: var(--surface-2);
-    border-top-color: var(--accent);
+.feature-card:first-child {
+    border-left: 0;
+    padding-left: 0;
+}
+
+.feature-card:last-child {
+    padding-right: 0;
 }
 
 .feature-num {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    min-width: 30px;
-    height: 24px;
-    padding: 0 6px;
-    border-radius: var(--radius-sm);
-    border: 1px solid var(--accent-line);
-    background: var(--accent-soft);
+    display: block;
+    font-size: 54px;
+    font-weight: 200;
+    line-height: 1;
+    letter-spacing: -.05em;
+    color: var(--ink);
+    font-variant-numeric: tabular-nums;
+    margin-bottom: 18px;
+    transition: color .2s ease;
+}
+
+.feature-card:hover .feature-num {
     color: var(--accent-strong);
-    font-family: var(--mono);
-    font-size: 10px;
-    font-weight: 600;
-    margin-bottom: 16px;
 }
 
 .feature-card h3 {
-    font-size: 14.5px;
+    font-size: 19px;
     font-weight: 700;
+    letter-spacing: -.01em;
     color: var(--ink);
-    margin-bottom: 7px;
+    margin-bottom: 8px;
 }
 
 .feature-card p {
     color: var(--muted);
-    font-size: 13px;
+    font-size: 14px;
     line-height: 1.75;
 }
 
@@ -54,12 +53,11 @@
 .faq-body code,
 .hint code {
     font-family: var(--mono);
-    font-size: .86em;
-    background: var(--field);
-    border: 1px solid var(--line);
+    font-size: .88em;
+    background: var(--well);
     color: var(--text-2);
-    padding: 1px 5px;
-    border-radius: var(--radius-sm);
+    padding: 2px 6px;
+    border-radius: 6px;
 }
 
 .feature-card em,

@@ -1,42 +1,44 @@
-/* v4.3 工程控制台：蓝图网格 + 顶部信号光 */
+/* v4.4 新界面：雾面渐变画布（暖纸白 → 浅薄荷雾）+ 单点翡翠柔光 */
 .bg {
     position: fixed;
     inset: 0;
     z-index: -1;
     overflow: hidden;
     pointer-events: none;
-    background: var(--bg);
+    background: linear-gradient(180deg, var(--bg-0) 0%, var(--bg-1) 54%, var(--bg-2) 100%);
 }
 
-.bg-grid {
+.bg::after {
+    content: '';
     position: absolute;
-    inset: 0;
-    background-image:
-        linear-gradient(var(--grid) 1px, transparent 1px),
-        linear-gradient(90deg, var(--grid) 1px, transparent 1px);
-    background-size: 48px 48px;
-    mask-image: radial-gradient(ellipse 90% 62% at 50% 0%, #000 12%, transparent 78%);
-    -webkit-mask-image: radial-gradient(ellipse 90% 62% at 50% 0%, #000 12%, transparent 78%);
+    left: -260px;
+    bottom: -320px;
+    width: 760px;
+    height: 640px;
+    border-radius: 50%;
+    background: radial-gradient(closest-side, var(--accent-soft), transparent);
+    opacity: .55;
+    filter: blur(40px);
 }
 
 .bg-glow {
     position: absolute;
-    width: 760px;
-    height: 440px;
-    top: -260px;
-    left: 50%;
-    transform: translateX(-50%);
-    background: radial-gradient(ellipse at center, var(--glow), transparent 68%);
-    filter: blur(24px);
+    top: -320px;
+    right: -200px;
+    width: 920px;
+    height: 720px;
+    border-radius: 50%;
+    background: radial-gradient(closest-side, var(--accent-soft), transparent);
+    filter: blur(30px);
 }
 
 .skip-link {
     position: fixed;
-    top: -48px;
+    top: -54px;
     left: 16px;
     z-index: 100;
-    padding: 8px 14px;
-    border-radius: var(--radius-sm);
+    padding: 10px 16px;
+    border-radius: var(--radius-pill);
     background: var(--ink);
     color: var(--surface);
     font-size: 13px;

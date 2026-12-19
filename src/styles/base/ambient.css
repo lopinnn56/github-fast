@@ -1,24 +1,36 @@
-/* v4.3 工程控制台：信号灯与背景柔光（极轻，不影响性能） */
+/* v4.4 新界面：极轻环境动效（柔光漂移 + 漂浮胶囊轻微起伏） */
 @media (prefers-reduced-motion: no-preference) {
     .bg-glow {
-        animation: glow-drift 16s ease-in-out infinite alternate;
+        animation: glow-drift 18s ease-in-out infinite alternate;
     }
 
-    .preview-live i,
-    .nav-status i,
-    .console-status i {
-        animation: signal-pulse 2.4s ease-in-out infinite;
+    .float-badge-a {
+        animation: badge-float 7s ease-in-out infinite alternate;
+    }
+
+    .float-badge-b {
+        animation: badge-float 8.5s ease-in-out infinite alternate-reverse;
     }
 }
 
 @keyframes glow-drift {
     from {
-        opacity: .7;
-        transform: translateX(-50%) scale(1);
+        opacity: .75;
+        transform: translate3d(0, 0, 0) scale(1);
     }
 
     to {
         opacity: 1;
-        transform: translateX(-50%) scale(1.06);
+        transform: translate3d(-24px, 18px, 0) scale(1.05);
+    }
+}
+
+@keyframes badge-float {
+    from {
+        transform: translateY(0);
+    }
+
+    to {
+        transform: translateY(-6px);
     }
 }

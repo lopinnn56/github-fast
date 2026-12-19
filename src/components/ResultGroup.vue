@@ -1,5 +1,5 @@
 <script setup>
-// 单个「链接 × 全部节点」分组（v4：从 ResultList.vue 的 v-for 主体拆出）。
+// 单个「链接 × 全部节点」分组（v4.3：管道对行式布局 —— 粗体节点名 | 细体链接）。
 import ReleaseResolver from './ReleaseResolver.vue';
 
 defineProps({
@@ -11,7 +11,7 @@ defineEmits(['copy-group', 'remove-group', 'copy-entry']);
 </script>
 
 <template>
-    <div class="link-group" :data-url="group.url">
+    <div class="link-group" :class="'ti-' + group.typeClass" :data-url="group.url">
         <div v-if="multi" class="group-head">
             <span class="gh-link" :title="group.url">{{ group.url }}</span>
             <span class="ri-tag">{{ group.typeTag }}</span>
@@ -28,24 +28,22 @@ defineEmits(['copy-group', 'remove-group', 'copy-entry']);
             <div v-if="entry.kind === 'subhead'" class="link-subhead">{{ entry.text }}</div>
             <div v-else class="result-item" :class="['ti-' + group.typeClass, { pinned: entry.pinned }]"
                  :style="{ animationDelay: entry.delay }">
-                <div class="ri-head">
-                    <div class="ri-left">
-                        <span class="ri-name">{{ entry.node.name }}</span>
-                        <span class="ri-tag">{{ group.typeTag }}</span>
-                    </div>
-                    <div class="ri-actions">
-                        <template v-if="clone">
-                            <button class="mini-btn" type="button"
-                                    @click="$emit('copy-entry', entry.text, $event.currentTarget)">复制命令</button>
-                        </template>
-                        <template v-else>
-                            <button class="mini-btn" type="button"
-                                    @click="$emit('copy-entry', entry.target, $event.currentTarget)">复制</button>
-                            <a class="mini-btn" :href="entry.target" target="_blank" rel="noopener">打开</a>
-                        </template>
-                    </div>
+                <div class="ri-main">
+                    <span class="ri-name">{{ entry.node.name }}</span>
+                    <span class="ri-pipe" aria-hidden="true"></span>
+                    <span class="ri-url">{{ entry.text }}</span>
                 </div>
-                <span class="ri-url">{{ entry.text }}</span>
+                <div class="ri-actions">
+                    <template v-if="clone">
+                        <button class="mini-btn" type="button"
+                                @click="$emit('copy-entry', entry.text, $event.currentTarget)">复制命令</button>
+                    </template>
+                    <template v-else>
+                        <button class="mini-btn" type="button"
+                                @click="$emit('copy-entry', entry.target, $event.currentTarget)">复制</button>
+                        <a class="mini-btn" :href="entry.target" target="_blank" rel="noopener">打开</a>
+                    </template>
+                </div>
             </div>
         </template>
     </div>

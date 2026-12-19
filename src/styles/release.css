@@ -1,12 +1,11 @@
-/* Release 解析卡片（v4.3 工程控制台） */
+/* Release 解析（v4.4 新界面：Well 内嵌面板 + 管道对行） */
 .release-box {
-    background: var(--surface-2);
-    border: 1px solid var(--line);
-    border-radius: var(--radius-sm);
-    padding: 12px 14px;
+    background: var(--well-2);
+    border-radius: 14px;
+    padding: 14px 16px;
     display: flex;
     flex-direction: column;
-    gap: 8px;
+    gap: 10px;
     margin: 4px 0 10px;
 }
 
@@ -18,21 +17,19 @@
 }
 
 .rb-title {
-    font-family: var(--mono);
-    font-size: 10.5px;
+    font-size: 13px;
     font-weight: 600;
     color: var(--ink);
 }
 
 .rb-tag {
     font-family: var(--mono);
-    font-size: 9px;
-    font-weight: 500;
+    font-size: 10px;
+    font-weight: 600;
     color: var(--accent-strong);
     background: var(--accent-soft);
-    border: 1px solid var(--accent-line);
-    padding: 2px 7px;
-    border-radius: 3px;
+    padding: 3px 8px;
+    border-radius: 7px;
 }
 
 .rb-row {
@@ -44,8 +41,7 @@
 }
 
 .rb-muted {
-    font-family: var(--mono);
-    font-size: 10px;
+    font-size: 12.5px;
     color: var(--muted);
     line-height: 1.6;
 }
@@ -62,19 +58,18 @@
 }
 
 .rb-meta {
-    font-family: var(--mono);
-    font-size: 10px;
+    font-size: 12.5px;
     color: var(--muted);
     display: flex;
     align-items: center;
     gap: 8px;
     flex-wrap: wrap;
-    margin-bottom: 6px;
+    margin-bottom: 8px;
 }
 
 .rb-link {
     color: var(--accent-strong);
-    font-size: 10px;
+    font-size: 12.5px;
     font-weight: 500;
 }
 
@@ -86,7 +81,7 @@
     list-style: none;
     display: flex;
     flex-direction: column;
-    gap: 6px;
+    gap: 2px;
 }
 
 .rb-item {
@@ -95,14 +90,13 @@
     gap: 8px 10px;
     flex-wrap: wrap;
     background: var(--surface);
-    border: 1px solid var(--line);
-    border-radius: var(--radius-sm);
-    padding: 8px 10px;
+    border-radius: 12px;
+    padding: 10px 12px;
 }
 
 .rb-name {
     font-family: var(--mono);
-    font-size: 10.5px;
+    font-size: 12px;
     color: var(--ink);
     word-break: break-all;
     flex: 1;
@@ -111,22 +105,22 @@
 
 .rb-size {
     font-family: var(--mono);
-    font-size: 9.5px;
+    font-size: 10.5px;
     color: var(--muted-2);
     white-space: nowrap;
 }
 
 .rb-go {
-    background: var(--cta-bg);
-    border-color: var(--cta-bg);
-    color: var(--cta-fg);
+    background: var(--ink);
+    color: var(--surface);
+    padding: 6px 12px;
+    font-weight: 600;
 }
 
 .rb-go:hover {
-    opacity: 1;
-    color: var(--cta-fg);
-    border-color: var(--cta-bg-hover);
-    background: var(--cta-bg-hover);
+    opacity: .9;
+    color: var(--surface);
+    background: var(--ink);
 }
 
 /* 一键加速后的行内下载提示 */
@@ -136,8 +130,8 @@
     flex-direction: column;
     gap: 6px;
     margin-top: 2px;
-    padding-top: 8px;
-    border-top: 1px dashed var(--line);
+    padding-top: 10px;
+    border-top: 1px solid var(--line);
 }
 
 .rb-accel-row {
@@ -145,20 +139,18 @@
     align-items: center;
     gap: 8px;
     flex-wrap: wrap;
-    background: var(--surface-2);
-    border: 1px solid var(--line);
-    border-radius: var(--radius-sm);
-    padding: 6px 8px;
+    background: var(--well-2);
+    border-radius: 10px;
+    padding: 7px 9px;
 }
 
 .rb-accel-orig {
-    border-color: var(--accent-line);
     background: var(--accent-soft);
 }
 
 .rb-accel-label {
     font-family: var(--mono);
-    font-size: 9px;
+    font-size: 10px;
     font-weight: 600;
     color: var(--accent-strong);
     max-width: 110px;
@@ -170,7 +162,7 @@
 
 .rb-accel-url {
     font-family: var(--mono);
-    font-size: 9.5px;
+    font-size: 10.5px;
     color: var(--muted);
     word-break: break-all;
     flex: 1;
@@ -182,14 +174,12 @@
 }
 
 .rb-dl {
-    border-color: var(--accent-line);
     color: var(--accent-strong);
 }
 
 .rb-dl:hover {
     background: var(--accent-soft);
     color: var(--accent-strong);
-    border-color: var(--accent);
 }
 
 .rb-more {
