@@ -1,8 +1,8 @@
-/* v4.4 新界面：通用关键帧 */
+/* v4.5 Signal Grid：通用关键帧 */
 @keyframes rise {
     from {
         opacity: 0;
-        transform: translateY(8px);
+        transform: translateY(6px);
     }
 
     to {
@@ -35,10 +35,21 @@
     }
 
     40% {
-        transform: scale(1.14);
+        transform: scale(1.12);
     }
 
     100% {
         transform: scale(1);
+    }
+}
+
+@keyframes pulse {
+    0%,
+    100% {
+        opacity: 1;
+    }
+
+    50% {
+        opacity: .35;
     }
 }

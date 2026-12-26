@@ -1,9 +1,10 @@
-/* v4.4 新界面：节点管理 —— 无边框白纸片 + 管道对行 */
+/* v4.5 Signal Grid：节点管理 —— 平涂面板 + 墨色顶边 + 发丝线行 */
 .nodes-card {
     background: var(--surface);
+    border: 1px solid var(--line-2);
+    border-top: 2px solid var(--ink);
     border-radius: var(--radius-lg);
-    box-shadow: var(--shadow-soft);
-    padding: 28px 30px;
+    padding: 24px 28px 28px;
 }
 
 .nodes-head {
@@ -16,7 +17,9 @@
 }
 
 .nodes-count {
-    font-size: 12.5px;
+    font-family: var(--mono);
+    font-size: 11px;
+    letter-spacing: .02em;
     color: var(--muted);
 }
 
@@ -38,13 +41,17 @@
 }
 
 .pinned-title {
-    font-size: 12.5px;
+    font-family: var(--mono);
+    font-size: 10.5px;
     font-weight: 600;
+    letter-spacing: .08em;
+    text-transform: uppercase;
     color: var(--accent-strong);
 }
 
 .pinned-count {
-    font-size: 11.5px;
+    font-family: var(--mono);
+    font-size: 10.5px;
     color: var(--muted-2);
 }
 
@@ -65,10 +72,10 @@
     display: flex;
     align-items: center;
     gap: 10px;
-    padding: 10px 12px;
-    border-radius: 14px;
+    padding: 9px 10px;
+    border-radius: var(--radius-sm);
     cursor: grab;
-    transition: background-color .16s, opacity .16s;
+    transition: background-color .14s, opacity .14s;
 }
 
 .node-row:hover {
@@ -88,7 +95,7 @@
 }
 
 .node-row .n-name {
-    font-size: 13.5px;
+    font-size: 13px;
     font-weight: 600;
     color: var(--ink);
     cursor: pointer;
@@ -101,8 +108,8 @@
     border: none;
     padding: 0;
     font-family: inherit;
-    border-radius: 4px;
-    transition: color .16s;
+    border-radius: var(--radius-xs);
+    transition: color .14s;
 }
 
 .node-row .n-name:hover {
@@ -110,17 +117,17 @@
 }
 
 .node-row .n-pipe {
-    width: 1.5px;
-    height: 16px;
-    border-radius: 1px;
+    width: 1px;
+    height: 14px;
+    border-radius: 0;
     background: var(--ink);
-    opacity: .18;
+    opacity: .2;
     flex: none;
 }
 
 .node-row .n-host {
     font-family: var(--mono);
-    font-size: 11px;
+    font-size: 10.5px;
     color: var(--muted-2);
     overflow: hidden;
     text-overflow: ellipsis;
@@ -129,15 +136,16 @@
 
 .node-row .n-speed {
     font-family: var(--mono);
-    font-size: 10.5px;
+    font-size: 10px;
     font-weight: 500;
-    padding: 3px 8px;
-    border-radius: 7px;
-    background: var(--well);
+    padding: 2px 6px;
+    border-radius: var(--radius-xs);
+    border: 1px solid var(--line);
+    background: var(--bg);
     color: var(--muted);
     white-space: nowrap;
     flex-shrink: 0;
-    transition: background-color .3s, color .3s;
+    transition: background-color .3s, color .3s, border-color .3s;
 }
 
 .node-row .n-speed:empty {
@@ -150,11 +158,13 @@
 
 .node-row .n-speed.s-ok {
     background: var(--accent-soft);
+    border-color: var(--accent-line);
     color: var(--accent-strong);
 }
 
 .node-row .n-speed.s-bad {
     background: var(--bad-soft);
+    border-color: transparent;
     color: var(--bad);
 }
 
@@ -165,40 +175,44 @@
 }
 
 .node-row .n-mini {
-    padding: 5px 10px;
-    font-size: 11.5px;
-    border-radius: var(--radius-pill);
+    padding: 4px 8px;
+    font-size: 11px;
+    border-radius: var(--radius-xs);
     cursor: pointer;
-    border: 0;
+    border: 1px solid transparent;
     background: transparent;
     color: var(--muted);
     font-family: inherit;
-    transition: color .16s, background .16s;
+    transition: color .14s, background .14s, border-color .14s;
 }
 
 .node-row .n-mini:hover:not(:disabled) {
     color: var(--ink);
-    background: var(--well);
+    background: var(--surface);
+    border-color: var(--line-2);
 }
 
 .node-row .n-del:hover:not(:disabled) {
     color: var(--bad);
     background: var(--bad-soft);
+    border-color: transparent;
 }
 
 .node-row .n-unpin:hover:not(:disabled) {
     color: var(--accent-strong);
     background: var(--accent-soft);
+    border-color: var(--accent-line);
 }
 
 .node-row .n-mini:disabled {
-    opacity: .4;
+    opacity: .35;
     cursor: not-allowed;
 }
 
-/* 置顶队列 */
+/* 置顶队列：信号绿左轨 */
 .pinned-list .node-row {
     background: var(--accent-soft);
+    box-shadow: inset 2px 0 0 var(--accent);
 }
 
 .pinned-list .node-row:hover {

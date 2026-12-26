@@ -1,35 +1,29 @@
-/* v4.4 新界面：雾面渐变画布（暖纸白 → 浅薄荷雾）+ 单点翡翠柔光 */
+/* v4.5 Signal Grid：平涂纸面画布 + 居中可见网格（瑞士式栏线） */
 .bg {
     position: fixed;
     inset: 0;
     z-index: -1;
     overflow: hidden;
     pointer-events: none;
-    background: linear-gradient(180deg, var(--bg-0) 0%, var(--bg-1) 54%, var(--bg-2) 100%);
+    background: var(--bg);
 }
 
-.bg::after {
-    content: '';
+.bg-grid {
     position: absolute;
-    left: -260px;
-    bottom: -320px;
-    width: 760px;
-    height: 640px;
-    border-radius: 50%;
-    background: radial-gradient(closest-side, var(--accent-soft), transparent);
-    opacity: .55;
-    filter: blur(40px);
+    inset: 0;
+    max-width: 1200px;
+    margin: 0 auto;
+    border-left: 1px solid var(--line);
+    border-right: 1px solid var(--line);
+    background-image: linear-gradient(90deg, var(--line) 1px, transparent 1px);
+    background-size: 25% 100%;
+    opacity: .5;
 }
 
-.bg-glow {
-    position: absolute;
-    top: -320px;
-    right: -200px;
-    width: 920px;
-    height: 720px;
-    border-radius: 50%;
-    background: radial-gradient(closest-side, var(--accent-soft), transparent);
-    filter: blur(30px);
+@media (max-width: 1200px) {
+    .bg-grid {
+        display: none;
+    }
 }
 
 .skip-link {
@@ -38,9 +32,9 @@
     left: 16px;
     z-index: 100;
     padding: 10px 16px;
-    border-radius: var(--radius-pill);
+    border-radius: var(--radius-sm);
     background: var(--ink);
-    color: var(--surface);
+    color: var(--bg);
     font-size: 13px;
     font-weight: 600;
     transition: top .18s ease;

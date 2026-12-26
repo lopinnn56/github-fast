@@ -1,5 +1,5 @@
 <script setup>
-// 顶部导航 + Hero（v4.3 新界面）：悬浮胶囊导航 + 左文案 + 右「粗体 | 细体」管道对预览纸片。
+// 顶部导航 + Hero（v4.5 Signal Grid）：通栏吸顶导航 + 左编辑式大标题 + 右平涂「转换单」面板。
 import { computed } from 'vue';
 import { useTheme } from '../composables/useTheme.js';
 import { useNodes } from '../composables/useNodes.js';
@@ -21,11 +21,12 @@ const moreCount = computed(function () { return Math.max(total.value - 4, 0); })
                     <svg viewBox="0 0 24 24" fill="currentColor"><path d="M13.2 2 4 14.1h5.9L8.8 22 20 9.4h-6.3L13.2 2Z" /></svg>
                 </span>
                 <span class="nav-logo-text">GitHub 加速</span>
+                <span class="nav-tag">纯前端</span>
             </a>
 
             <div class="nav-links">
-                <a href="#how">工作方式</a>
                 <a href="#tool">转换</a>
+                <a href="#how">工作方式</a>
                 <a href="#nodes">节点</a>
                 <a href="#faq">FAQ</a>
             </div>
@@ -46,7 +47,7 @@ const moreCount = computed(function () { return Math.max(total.value - 4, 0); })
                     </svg>
                 </button>
                 <a class="btn btn-ghost btn-sm nav-repo" href="https://github.com/lopinnn56/github-fast"
-                   target="_blank" rel="noopener">GitHub ↗</a>
+                   target="_blank" rel="noopener">GITHUB ↗</a>
                 <a class="btn btn-primary btn-sm btn-nav" href="#tool">开始转换</a>
             </div>
         </div>
@@ -55,7 +56,11 @@ const moreCount = computed(function () { return Math.max(total.value - 4, 0); })
     <header id="top" class="hero">
         <div class="hero-inner">
             <div class="hero-copy">
-                <p class="pill"><span class="pill-dot" aria-hidden="true"></span>纯前端工具 · 链接仅在本地拼接</p>
+                <p class="hero-eyebrow">
+                    <span class="hero-eyebrow-mark" aria-hidden="true"></span>
+                    <span class="hero-eyebrow-line" aria-hidden="true"></span>
+                    GitHub Accelerator · 纯前端工具
+                </p>
                 <h1>GitHub 加速，<br /><span class="hero-green">一路绿灯。</span></h1>
                 <p class="hero-sub">将 GitHub 链接转换为加速镜像，解决下载慢、克隆卡、Raw 打不开的问题。转换全程在浏览器本地完成，不上传任何链接。</p>
                 <div class="hero-cta">
@@ -79,42 +84,46 @@ const moreCount = computed(function () { return Math.max(total.value - 4, 0); })
             </div>
 
             <div class="hero-visual">
-                <div class="preview-wrap">
-                    <div class="preview-card">
-                        <div class="preview-head">
-                            <span class="preview-title">转换预览</span>
-                            <span class="preview-live"><i aria-hidden="true"></i>LIVE</span>
+                <div class="sheet">
+                    <div class="sheet-head">
+                        <span class="sheet-title">CONVERT.PREVIEW</span>
+                        <span class="sheet-status"><i aria-hidden="true"></i>LOCAL</span>
+                    </div>
+                    <div class="sheet-body">
+                        <div class="sheet-row">
+                            <span class="sheet-key">IN</span>
+                            <span class="sheet-url">https://github.com/lopinnn56/github-fast/releases/download/v4.5.0/app.zip</span>
                         </div>
-                        <div class="preview-body">
-                            <div class="preview-row">
-                                <span class="preview-label">输入</span>
-                                <span class="preview-pipe" aria-hidden="true"></span>
-                                <span class="preview-url">https://github.com/lopinnn56/github-fast/releases/download/v4.2.0/app.zip</span>
+                        <div class="sheet-flow" aria-hidden="true">
+                            <span class="sheet-flow-line"></span>
+                            <span class="sheet-flow-label">{{ total }} NODES · 6H CHECK</span>
+                            <span class="sheet-flow-line"></span>
+                        </div>
+                        <div class="sheet-out">
+                            <div class="sheet-row sheet-row-out">
+                                <span class="sheet-key sheet-key-out">OUT</span>
+                                <span class="sheet-url sheet-url-out">https://ghproxy.net/github.com/lopinnn56/github-fast/releases/download/v4.5.0/app.zip</span>
                             </div>
-                            <div class="preview-row preview-row-out">
-                                <span class="preview-label preview-label-out">输出</span>
-                                <span class="preview-pipe preview-pipe-out" aria-hidden="true"></span>
-                                <span class="preview-url preview-url-out">https://ghproxy.net/github.com/lopinnn56/github-fast/releases/download/v4.2.0/app.zip</span>
+                            <div class="sheet-row sheet-row-out">
+                                <span class="sheet-key"></span>
+                                <span class="sheet-url">https://ghfast.top/github.com/lopinnn56/github-fast/releases/download/v4.5.0/app.zip</span>
                             </div>
-                            <div class="chips">
-                                <span class="chip"><i aria-hidden="true"></i>ghproxy.net</span>
-                                <span class="chip"><i aria-hidden="true"></i>ghfast.top</span>
-                                <span class="chip"><i aria-hidden="true"></i>gh.dpik.top</span>
-                                <span class="chip"><i aria-hidden="true"></i>github.tbap.top</span>
-                                <span class="chip more">+{{ moreCount }} 个节点</span>
+                            <div class="sheet-row sheet-row-out">
+                                <span class="sheet-key"></span>
+                                <span class="sheet-url">https://gh.dpik.top/github.com/lopinnn56/github-fast/releases/download/v4.5.0/app.zip</span>
                             </div>
                         </div>
-                        <div class="preview-foot">
-                            <span>本地拼接 · 不上传链接</span>
-                            <span>{{ total }} 个节点可用</span>
+                        <div class="sheet-nodes">
+                            <span class="sheet-node"><i aria-hidden="true"></i>ghproxy.net</span>
+                            <span class="sheet-node"><i aria-hidden="true"></i>ghfast.top</span>
+                            <span class="sheet-node"><i aria-hidden="true"></i>gh.dpik.top</span>
+                            <span class="sheet-node"><i aria-hidden="true"></i>github.tbap.top</span>
+                            <span class="sheet-node sheet-node-more">+{{ moreCount }} 个节点</span>
                         </div>
                     </div>
-
-                    <div class="float-badge float-badge-a" aria-hidden="true">
-                        <span class="float-dot"></span>31 个节点在线
-                    </div>
-                    <div class="float-badge float-badge-b" aria-hidden="true">
-                        <span class="float-dot float-dot-soft"></span>每 6 小时自动巡检
+                    <div class="sheet-foot">
+                        <span>本地拼接 · 不上传链接</span>
+                        <span>{{ total }} 个节点可用</span>
                     </div>
                 </div>
             </div>

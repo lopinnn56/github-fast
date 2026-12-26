@@ -1,5 +1,5 @@
 <template>
-    <!-- v4.4：页脚（Cobalt Pipe 视觉，内容保留）。 -->
+    <!-- v4.5：页脚（Signal Grid 视觉，内容保留）。 -->
     <footer class="footer">
         <div class="footer-grid">
             <div class="footer-brand">

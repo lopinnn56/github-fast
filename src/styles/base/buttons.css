@@ -1,19 +1,19 @@
-/* v4.4 新界面：墨黑胶囊主按钮 + 白纸片胶囊次按钮 + 无边框迷你按钮 */
+/* v4.5 Signal Grid：方角按钮 —— 墨块主按钮（悬停转信号绿）+ 发丝描边次按钮 */
 .btn {
     display: inline-flex;
     align-items: center;
     justify-content: center;
     gap: 8px;
     padding: 10px 18px;
-    border-radius: var(--radius-pill);
-    border: 0;
+    border-radius: var(--radius-sm);
+    border: 1px solid transparent;
     font-size: 13.5px;
     font-weight: 600;
     line-height: 1.2;
     white-space: nowrap;
     cursor: pointer;
     user-select: none;
-    transition: transform .16s ease, background .18s, color .18s, box-shadow .18s, opacity .18s, filter .18s;
+    transition: background .16s ease, color .16s ease, border-color .16s ease, transform .12s ease, opacity .16s ease;
 }
 
 .btn:focus-visible,
@@ -27,48 +27,50 @@ summary:focus-visible {
 }
 
 .btn-sm {
-    padding: 7px 13px;
-    font-size: 12.5px;
+    padding: 6px 11px;
+    font-size: 12px;
 }
 
 .btn-lg {
-    padding: 14px 24px;
-    font-size: 15px;
+    padding: 13px 22px;
+    font-size: 14.5px;
 }
 
 .btn-primary {
     background: var(--ink);
-    color: var(--surface);
-    box-shadow: 0 10px 22px -12px rgba(0, 0, 0, .55);
+    color: var(--bg);
+    border-color: var(--ink);
 }
 
 .btn-primary:hover:not(:disabled) {
-    opacity: .92;
-    transform: translateY(-1px);
+    background: var(--accent);
+    border-color: var(--accent);
+    color: var(--accent-ink);
 }
 
 .btn-primary:active:not(:disabled) {
-    transform: translateY(0) scale(.985);
+    transform: translateY(1px);
 }
 
 .btn-ghost {
-    background: var(--surface);
+    background: transparent;
     color: var(--ink);
-    box-shadow: var(--shadow-soft);
+    border-color: var(--line-2);
 }
 
 .btn-ghost:hover:not(:disabled) {
-    transform: translateY(-1px);
-    box-shadow: var(--shadow-lift);
+    background: var(--surface);
+    border-color: var(--ink);
 }
 
 .btn:disabled {
-    opacity: .5;
+    opacity: .45;
     cursor: not-allowed;
 }
 
 .btn.copied {
     color: var(--accent-strong);
+    border-color: var(--accent-line);
 }
 
 .btn.copied::before {
@@ -76,7 +78,7 @@ summary:focus-visible {
 }
 
 .btn.loading {
-    opacity: .75;
+    opacity: .7;
 }
 
 .mini-btn {
@@ -84,26 +86,29 @@ summary:focus-visible {
     align-items: center;
     justify-content: center;
     gap: 4px;
-    padding: 5px 10px;
-    border-radius: var(--radius-pill);
-    border: 0;
-    background: transparent;
-    color: var(--muted);
+    padding: 4px 9px;
+    border-radius: var(--radius-xs);
+    border: 1px solid var(--line);
+    background: var(--surface);
+    color: var(--text-2);
     font-size: 11.5px;
     font-weight: 500;
     line-height: 1.4;
     white-space: nowrap;
     cursor: pointer;
-    transition: color .16s, background .16s;
+    transition: color .14s, background .14s, border-color .14s;
 }
 
 .mini-btn:hover {
     color: var(--ink);
-    background: var(--well);
+    border-color: var(--ink);
+    background: var(--surface-2);
 }
 
 .mini-btn.copied {
     color: var(--accent-strong);
+    border-color: var(--accent-line);
+    background: var(--accent-soft);
 }
 
 .mini-btn.copied::before {

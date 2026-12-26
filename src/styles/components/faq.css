@@ -1,51 +1,68 @@
-/* v4.4 新界面：常见问题 —— 发丝线分隔的安静列表 */
+/* v4.5 Signal Grid：常见问题 —— 发丝线列表 + 等宽序号 */
 .faq-list {
-    border-top: 1px solid var(--line);
+    border-top: 1px solid var(--line-2);
+    counter-reset: faq;
 }
 
 .faq-item {
     border-bottom: 1px solid var(--line);
+    counter-increment: faq;
 }
 
 .faq-item summary {
     list-style: none;
     cursor: pointer;
     padding: 20px 0;
-    display: flex;
+    display: grid;
+    grid-template-columns: 44px minmax(0, 1fr) 24px;
     align-items: center;
-    justify-content: space-between;
-    gap: 14px;
-    font-size: 16px;
+    gap: 10px;
+    font-size: 15.5px;
     font-weight: 600;
     color: var(--ink);
     user-select: none;
+    transition: color .16s;
+}
+
+.faq-item summary:hover {
+    color: var(--accent-strong);
 }
 
 .faq-item summary::-webkit-details-marker {
     display: none;
 }
 
+.faq-item summary::before {
+    content: counter(faq, decimal-leading-zero);
+    font-family: var(--mono);
+    font-size: 11px;
+    font-weight: 400;
+    letter-spacing: .04em;
+    color: var(--muted-2);
+}
+
 .faq-item summary::after {
     content: '+';
-    font-size: 22px;
-    font-weight: 300;
+    font-family: var(--mono);
+    font-size: 18px;
+    font-weight: 400;
     line-height: 1;
-    color: var(--muted-2);
-    flex: none;
-    transition: transform .2s, color .2s;
+    color: var(--muted);
+    text-align: right;
+    transition: color .16s;
 }
 
 .faq-item[open] summary::after {
-    transform: rotate(45deg);
+    content: '−';
     color: var(--accent-strong);
 }
 
 .faq-body {
-    padding: 0 0 20px;
+    padding: 0 24px 22px 54px;
     color: var(--muted);
     font-size: 14px;
     line-height: 1.85;
-    max-width: 760px;
+    max-width: 820px;
 }
 
 .faq-body p + p {

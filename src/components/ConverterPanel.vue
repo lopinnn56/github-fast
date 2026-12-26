@@ -86,7 +86,7 @@ watch(isMulti, function (multi) {
 <template>
     <div class="converter">
         <div class="tool-bar">
-            <label class="tool-label" :for="isMulti ? 'inputUrls' : 'inputUrl'">粘贴 GitHub 链接</label>
+            <label class="tool-label" :for="isMulti ? 'inputUrls' : 'inputUrl'"><span class="tool-label-idx" aria-hidden="true">IN</span>粘贴 GitHub 链接</label>
             <span class="tool-kbd" aria-hidden="true">Ctrl + Enter</span>
         </div>
         <div class="input-row">

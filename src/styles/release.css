@@ -1,7 +1,8 @@
-/* Release 解析（v4.4 新界面：Well 内嵌面板 + 管道对行） */
+/* Release 解析（v4.5 Signal Grid：发丝描边内嵌面板 + 管道对行） */
 .release-box {
-    background: var(--well-2);
-    border-radius: 14px;
+    background: var(--bg);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
     padding: 14px 16px;
     display: flex;
     flex-direction: column;
@@ -17,19 +18,20 @@
 }
 
 .rb-title {
-    font-size: 13px;
+    font-family: var(--mono);
+    font-size: 11.5px;
     font-weight: 600;
     color: var(--ink);
 }
 
 .rb-tag {
     font-family: var(--mono);
-    font-size: 10px;
+    font-size: 9.5px;
     font-weight: 600;
     color: var(--accent-strong);
     background: var(--accent-soft);
-    padding: 3px 8px;
-    border-radius: 7px;
+    padding: 2px 6px;
+    border-radius: var(--radius-xs);
 }
 
 .rb-row {
@@ -81,7 +83,7 @@
     list-style: none;
     display: flex;
     flex-direction: column;
-    gap: 2px;
+    gap: 4px;
 }
 
 .rb-item {
@@ -90,13 +92,14 @@
     gap: 8px 10px;
     flex-wrap: wrap;
     background: var(--surface);
-    border-radius: 12px;
-    padding: 10px 12px;
+    border: 1px solid var(--line);
+    border-radius: var(--radius-sm);
+    padding: 9px 11px;
 }
 
 .rb-name {
     font-family: var(--mono);
-    font-size: 12px;
+    font-size: 11.5px;
     color: var(--ink);
     word-break: break-all;
     flex: 1;
@@ -105,22 +108,23 @@
 
 .rb-size {
     font-family: var(--mono);
-    font-size: 10.5px;
+    font-size: 10px;
     color: var(--muted-2);
     white-space: nowrap;
 }
 
 .rb-go {
     background: var(--ink);
-    color: var(--surface);
-    padding: 6px 12px;
+    border-color: var(--ink);
+    color: var(--bg);
+    padding: 5px 11px;
     font-weight: 600;
 }
 
 .rb-go:hover {
-    opacity: .9;
-    color: var(--surface);
-    background: var(--ink);
+    background: var(--accent);
+    border-color: var(--accent);
+    color: var(--accent-ink);
 }
 
 /* 一键加速后的行内下载提示 */
@@ -139,18 +143,20 @@
     align-items: center;
     gap: 8px;
     flex-wrap: wrap;
-    background: var(--well-2);
-    border-radius: 10px;
-    padding: 7px 9px;
+    background: var(--bg);
+    border: 1px solid var(--line);
+    border-radius: var(--radius-sm);
+    padding: 6px 8px;
 }
 
 .rb-accel-orig {
     background: var(--accent-soft);
+    border-color: var(--accent-line);
 }
 
 .rb-accel-label {
     font-family: var(--mono);
-    font-size: 10px;
+    font-size: 9.5px;
     font-weight: 600;
     color: var(--accent-strong);
     max-width: 110px;
@@ -175,10 +181,12 @@
 
 .rb-dl {
     color: var(--accent-strong);
+    border-color: var(--accent-line);
 }
 
 .rb-dl:hover {
     background: var(--accent-soft);
+    border-color: var(--accent);
     color: var(--accent-strong);
 }
 

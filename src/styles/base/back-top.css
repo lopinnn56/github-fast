@@ -1,30 +1,33 @@
-/* v4.4 新界面：白纸片返回顶部圆钮 */
+/* v4.5 Signal Grid：方角返回顶部按钮 */
 .back-top {
     position: fixed;
     right: 22px;
     bottom: 24px;
     z-index: 50;
-    width: 42px;
-    height: 42px;
+    width: 40px;
+    height: 40px;
     display: grid;
     place-items: center;
-    border-radius: 50%;
+    border-radius: var(--radius-sm);
+    border: 1px solid var(--line-2);
     background: var(--surface);
     color: var(--ink);
-    font-size: 15px;
+    font-family: var(--mono);
+    font-size: 14px;
     line-height: 1;
     cursor: pointer;
-    box-shadow: var(--shadow-capsule);
-    transition: transform .25s ease, box-shadow .25s ease;
+    transition: background .16s ease, color .16s ease, border-color .16s ease, transform .16s ease;
 }
 
 .back-top:not([hidden]) {
-    animation: rise .3s ease both;
+    animation: rise .25s ease both;
 }
 
 .back-top:hover {
+    background: var(--ink);
+    border-color: var(--ink);
+    color: var(--bg);
     transform: translateY(-2px);
-    box-shadow: var(--shadow-lift);
 }
 
 .back-top:active {

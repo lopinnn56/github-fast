@@ -1,51 +1,48 @@
-/* v4.4 新界面：悬浮白色胶囊导航（Cobalt Pipe 的「漂浮胶囊」） */
+/* v4.5 Signal Grid：通栏吸顶导航 —— 发丝底线，无悬浮胶囊、无投影 */
 .nav {
     position: sticky;
-    top: 14px;
+    top: 0;
     z-index: 60;
-    padding: 0 16px;
-    pointer-events: none;
+    background: var(--nav-bg);
+    backdrop-filter: blur(14px) saturate(120%);
+    -webkit-backdrop-filter: blur(14px) saturate(120%);
+    border-bottom: 1px solid var(--line);
+    transition: border-color .2s ease, background .2s ease;
+}
+
+.nav.scrolled {
+    border-bottom-color: var(--line-2);
+    background: var(--bg);
 }
 
 .nav-inner {
-    pointer-events: auto;
-    max-width: 1080px;
+    max-width: 1200px;
     margin: 0 auto;
-    height: 56px;
-    padding: 0 8px 0 16px;
+    height: 64px;
+    padding: 0 32px;
     display: flex;
     align-items: center;
-    gap: 18px;
-    border-radius: var(--radius-pill);
-    background: var(--nav-bg);
-    backdrop-filter: blur(18px) saturate(160%);
-    -webkit-backdrop-filter: blur(18px) saturate(160%);
-    box-shadow: var(--shadow-capsule);
-    transition: box-shadow .25s ease, transform .25s ease;
-}
-
-.nav.scrolled .nav-inner {
-    box-shadow: var(--shadow-lift);
+    gap: 24px;
 }
 
 .nav-logo {
     display: inline-flex;
     align-items: center;
-    gap: 9px;
+    gap: 10px;
     font-weight: 700;
-    font-size: 14px;
-    letter-spacing: -.01em;
+    font-size: 15px;
+    letter-spacing: -.015em;
     color: var(--ink);
 }
 
 .nav-mark {
     width: 28px;
     height: 28px;
-    border-radius: 9px;
+    border-radius: var(--radius-sm);
     display: grid;
     place-items: center;
-    background: var(--ink);
-    color: var(--accent);
+    background: var(--mark-bg);
+    color: var(--mark-fg);
 }
 
 .nav-mark svg {
@@ -57,30 +54,59 @@
     white-space: nowrap;
 }
 
+.nav-tag {
+    font-family: var(--mono);
+    font-size: 10px;
+    font-weight: 500;
+    letter-spacing: .06em;
+    color: var(--muted);
+    border: 1px solid var(--line);
+    border-radius: var(--radius-xs);
+    padding: 2px 5px;
+    line-height: 1.3;
+    white-space: nowrap;
+}
+
 .nav-links {
     display: flex;
     gap: 2px;
-    margin-left: 6px;
+    margin-left: 10px;
 }
 
 .nav-links a {
-    padding: 7px 12px;
-    border-radius: var(--radius-pill);
+    position: relative;
+    padding: 8px 11px;
     font-size: 13px;
     color: var(--muted);
-    transition: color .18s, background .18s;
+    transition: color .16s;
+}
+
+.nav-links a::after {
+    content: '';
+    position: absolute;
+    left: 11px;
+    right: 11px;
+    bottom: 2px;
+    height: 1.5px;
+    background: var(--accent);
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform .18s ease;
 }
 
 .nav-links a:hover {
     color: var(--ink);
-    background: var(--well-2);
+}
+
+.nav-links a:hover::after {
+    transform: scaleX(1);
 }
 
 .nav-actions {
     margin-left: auto;
     display: flex;
     align-items: center;
-    gap: 4px;
+    gap: 8px;
 }
 
 .theme-toggle {
@@ -88,14 +114,16 @@
     height: 34px;
     display: grid;
     place-items: center;
-    border-radius: 50%;
+    border-radius: var(--radius-sm);
+    border: 1px solid var(--line);
     color: var(--muted);
-    transition: color .18s, background .18s;
+    transition: color .16s, border-color .16s, background .16s;
 }
 
 .theme-toggle:hover {
     color: var(--ink);
-    background: var(--well-2);
+    border-color: var(--line-2);
+    background: var(--surface);
 }
 
 .theme-toggle svg {
@@ -103,18 +131,20 @@
     height: 16px;
 }
 
-.nav-repo {
-    box-shadow: none;
+.nav .nav-repo {
+    font-family: var(--mono);
+    font-size: 11.5px;
+    font-weight: 500;
+    letter-spacing: .02em;
     background: transparent;
     color: var(--muted);
-    font-weight: 500;
+    border: 1px solid var(--line);
 }
 
-.nav-repo:hover {
-    background: var(--well-2);
+.nav .nav-repo:hover:not(:disabled) {
+    background: var(--surface);
     color: var(--ink);
-    transform: none;
-    box-shadow: none;
+    border-color: var(--line-2);
 }
 
 .btn-nav {

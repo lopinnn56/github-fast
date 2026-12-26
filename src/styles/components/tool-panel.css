@@ -1,9 +1,10 @@
-/* v4.4 新界面：转换工作台 —— 无边框白纸片 + 翡翠胶囊主操作 */
+/* v4.5 Signal Grid：转换工作台 —— 平涂面板 + 墨色顶边 + 信号绿主操作 */
 .tool-panel {
     background: var(--surface);
+    border: 1px solid var(--line-2);
+    border-top: 2px solid var(--ink);
     border-radius: var(--radius-lg);
-    box-shadow: var(--shadow-soft);
-    padding: 30px;
+    padding: 28px 30px 30px;
 }
 
 .converter {
@@ -19,19 +20,31 @@
 }
 
 .tool-label {
-    display: block;
-    font-size: 13px;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-family: var(--mono);
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: .08em;
+    text-transform: uppercase;
+    color: var(--muted);
+}
+
+.tool-label-idx {
+    color: var(--accent-strong);
     font-weight: 600;
-    color: var(--ink);
 }
 
 .tool-kbd {
     font-family: var(--mono);
-    font-size: 10.5px;
-    color: var(--muted-2);
-    border-radius: 7px;
-    padding: 3px 8px;
-    background: var(--well-2);
+    font-size: 10px;
+    color: var(--muted);
+    border: 1px solid var(--line);
+    border-bottom-width: 2px;
+    border-radius: var(--radius-xs);
+    padding: 2px 6px;
+    background: var(--bg);
     white-space: nowrap;
 }
 
@@ -48,17 +61,16 @@
     align-items: center;
     gap: 10px;
     min-height: 54px;
-    padding: 0 16px;
-    border-radius: 16px;
-    background: var(--well-2);
-    border: 1px solid transparent;
-    transition: border-color .18s, box-shadow .18s, background .18s;
+    padding: 0 14px;
+    border-radius: var(--radius);
+    background: var(--field);
+    border: 1px solid var(--line-2);
+    transition: border-color .16s, box-shadow .16s, background .16s;
 }
 
 .input-wrap:focus-within {
-    background: var(--surface);
-    border-color: var(--accent-line);
-    box-shadow: 0 0 0 4px var(--accent-soft);
+    border-color: var(--ink);
+    box-shadow: 0 0 0 3px var(--accent-soft);
 }
 
 .input-icon {
@@ -81,9 +93,9 @@
     border: 0;
     outline: 0;
     background: transparent;
-    color: var(--text);
-    font-size: 14px;
-    font-family: var(--sans);
+    color: var(--ink);
+    font-family: var(--mono);
+    font-size: 12.5px;
 }
 
 .single-input {
@@ -93,7 +105,7 @@
 .multi-input {
     padding: 14px 0;
     min-height: 90px;
-    line-height: 1.65;
+    line-height: 1.7;
     resize: none;
     overflow: hidden;
 }
@@ -105,18 +117,23 @@
 
 .btn-convert {
     height: 54px;
-    padding: 0 26px;
-    border-radius: var(--radius-pill);
+    padding: 0 24px;
+    border-radius: var(--radius);
     flex: none;
-    background: linear-gradient(135deg, var(--accent), var(--accent-strong));
-    color: #04261a;
+    background: var(--accent);
+    border-color: var(--accent);
+    color: var(--accent-ink);
     font-weight: 700;
-    box-shadow: var(--shadow-accent);
 }
 
 .btn-convert:hover:not(:disabled) {
-    filter: brightness(1.05);
-    transform: translateY(-1px);
+    background: var(--accent-strong);
+    border-color: var(--accent-strong);
+    color: var(--accent-ink);
+}
+
+.btn-convert:active:not(:disabled) {
+    transform: translateY(1px);
 }
 
 .btn-convert svg {
@@ -153,5 +170,5 @@
     margin-top: 10px;
     font-size: 12px;
     color: var(--muted-2);
-    line-height: 1.7;
+    line-height: 1.75;
 }

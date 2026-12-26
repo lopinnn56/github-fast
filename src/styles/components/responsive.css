@@ -1,27 +1,13 @@
-/* v4.4 新界面：响应式 */
-@media (max-width: 920px) {
+/* v4.5 Signal Grid：响应式 */
+@media (max-width: 960px) {
     .hero-inner {
         grid-template-columns: 1fr;
-        gap: 44px;
+        gap: 48px;
     }
 
-    .feature-grid {
+    .section-head {
         grid-template-columns: 1fr;
-    }
-
-    .feature-card {
-        padding: 26px 0;
-        border-left: 0;
-        border-top: 1px solid var(--line);
-    }
-
-    .feature-card:first-child {
-        border-top: 0;
-        padding-top: 6px;
-    }
-
-    .feature-card:last-child {
-        padding-bottom: 6px;
+        gap: 14px;
     }
 
     .footer-grid {
@@ -33,18 +19,14 @@
     }
 }
 
-@media (max-width: 600px) {
-    .nav {
-        top: 10px;
-        padding: 0 10px;
-    }
-
+@media (max-width: 640px) {
     .nav-inner {
-        height: 52px;
-        padding: 0 6px 0 12px;
+        height: 58px;
+        padding: 0 18px;
         gap: 10px;
     }
 
+    .nav-tag,
     .nav-repo {
         display: none;
     }
@@ -54,7 +36,7 @@
     }
 
     .hero {
-        padding: 64px 0 56px;
+        padding: 56px 0 64px;
     }
 
     .hero-inner {
@@ -62,12 +44,20 @@
     }
 
     .hero-stats {
-        gap: 18px;
-        flex-wrap: wrap;
+        gap: 0;
+    }
+
+    .hero-stat {
+        padding-right: 16px;
+        margin-right: 16px;
     }
 
     .hero-stats dt {
         font-size: 26px;
+    }
+
+    .hero-stats dd {
+        white-space: normal;
     }
 
     .input-row {
@@ -80,6 +70,19 @@
 
     .hero-cta .btn {
         flex: 1;
+    }
+
+    .feature-card {
+        grid-template-columns: 48px minmax(0, 1fr);
+        gap: 14px;
+    }
+
+    .feature-num {
+        font-size: 24px;
+    }
+
+    .feature-tag {
+        display: none;
     }
 
     .results-head {
@@ -119,7 +122,7 @@
 
     .tool-panel,
     .nodes-card {
-        padding: 20px;
+        padding: 20px 18px;
     }
 
     .health-actions {
@@ -127,8 +130,8 @@
         justify-content: space-between;
     }
 
-    .float-badge {
-        display: none;
+    .footer {
+        padding: 44px 18px 24px;
     }
 
     .footer-grid {
@@ -141,9 +144,22 @@
         gap: 6px;
     }
 
-    .preview-foot {
+    .sheet-foot {
         flex-direction: column;
         gap: 4px;
+    }
+
+    .sheet::before,
+    .sheet::after {
+        display: none;
+    }
+
+    .faq-item summary {
+        grid-template-columns: 32px minmax(0, 1fr) 20px;
+    }
+
+    .faq-body {
+        padding: 0 0 20px 42px;
     }
 
     .toast {

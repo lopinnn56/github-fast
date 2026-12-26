@@ -1,9 +1,12 @@
 <template>
-    <!-- v4.3：FAQ 区块（5 个 details 内容原样保留，样式重做）。 -->
+    <!-- v4.5 Signal Grid：FAQ 区块（5 个 details 内容原样保留，样式重做）。 -->
     <section id="faq" class="section faq" aria-labelledby="faqTitle">
         <div class="container">
             <div class="section-head">
-                <h2 id="faqTitle"><span class="sec-index" aria-hidden="true">04</span>常见问题</h2>
+                <div class="section-head-main">
+                    <p class="sec-eyebrow"><span class="sec-index" aria-hidden="true">04</span><span class="sec-rule" aria-hidden="true"></span>FAQ</p>
+                    <h2 id="faqTitle">常见问题</h2>
+                </div>
                 <p class="section-desc">关于使用方式与原理的快速解答。</p>
             </div>
             <div class="faq-list">

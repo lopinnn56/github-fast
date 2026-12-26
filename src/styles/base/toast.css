@@ -1,17 +1,17 @@
-/* v4.4 新界面：墨黑胶囊轻提示 */
+/* v4.5 Signal Grid：反白墨块轻提示 */
 .toast {
     position: fixed;
     bottom: 28px;
     left: 50%;
     transform: translateX(-50%);
     z-index: 90;
-    padding: 11px 20px;
-    border-radius: var(--radius-pill);
+    padding: 11px 18px;
+    border-radius: var(--radius-sm);
     background: var(--ink);
-    color: var(--surface);
-    font-size: 13px;
+    color: var(--bg);
+    font-family: var(--mono);
+    font-size: 12px;
     font-weight: 500;
-    box-shadow: var(--shadow-lift);
     white-space: nowrap;
     max-width: calc(100vw - 32px);
     overflow: hidden;
@@ -19,5 +19,5 @@
 }
 
 .toast:not([hidden]) {
-    animation: rise .25s ease both;
+    animation: rise .22s ease both;
 }

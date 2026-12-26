@@ -1,11 +1,11 @@
-/* v4.4 新界面：页脚 */
+/* v4.5 Signal Grid：页脚 —— 墨色顶线 + 等宽元信息 */
 .footer {
-    border-top: 1px solid var(--line);
-    padding: 52px 24px 28px;
+    border-top: 1px solid var(--ink);
+    padding: 52px 32px 28px;
 }
 
 .footer-grid {
-    max-width: 1120px;
+    max-width: 1200px;
     margin: 0 auto;
     display: grid;
     grid-template-columns: 1.6fr 1fr 1fr 1fr;
@@ -24,11 +24,11 @@
 .footer-mark {
     width: 26px;
     height: 26px;
-    border-radius: 8px;
+    border-radius: var(--radius-sm);
     display: grid;
     place-items: center;
-    background: var(--ink);
-    color: var(--accent);
+    background: var(--mark-bg);
+    color: var(--mark-fg);
 }
 
 .footer-mark svg {
@@ -41,7 +41,9 @@
     align-items: center;
     gap: 7px;
     margin-top: 14px;
-    font-size: 12px;
+    font-family: var(--mono);
+    font-size: 10.5px;
+    letter-spacing: .02em;
     color: var(--muted);
 }
 
@@ -50,7 +52,6 @@
     height: 6px;
     border-radius: 50%;
     background: var(--accent);
-    box-shadow: 0 0 0 3px var(--accent-soft);
 }
 
 .footer-brand p {
@@ -67,10 +68,12 @@
 }
 
 .footer-col-title {
-    font-size: 11.5px;
-    font-weight: 600;
+    font-family: var(--mono);
+    font-size: 10.5px;
+    font-weight: 500;
     color: var(--muted-2);
-    letter-spacing: .02em;
+    letter-spacing: .1em;
+    text-transform: uppercase;
     margin-bottom: 4px;
 }
 
@@ -91,17 +94,19 @@
 }
 
 .footer-bottom {
-    max-width: 1120px;
+    max-width: 1200px;
     margin: 36px auto 0;
     padding-top: 18px;
     border-top: 1px solid var(--line);
     display: flex;
     justify-content: space-between;
     gap: 16px;
-    font-size: 12px;
+    font-family: var(--mono);
+    font-size: 10.5px;
+    line-height: 1.7;
     color: var(--muted-2);
 }
 
 .footer-os {
-    opacity: .85;
+    opacity: .9;
 }

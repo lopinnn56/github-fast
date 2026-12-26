@@ -1,15 +1,14 @@
-/* base 层聚合入口（v4.3 工程控制台） */
+/* base 层聚合入口（v4.5 Signal Grid） */
 @import './reset.css';
 @import './scrollbar.css';
 @import './backdrop.css';
-@import './nav.css';
 @import './buttons.css';
+@import './nav.css';
 @import './hero.css';
 @import './sections.css';
 @import './footer.css';
 @import './toast.css';
 @import './back-top.css';
 @import './reveal.css';
-@import './ambient.css';
 @import './animations.css';
 @import './glass-fallback.css';

@@ -1,16 +1,15 @@
-/* v4.4 新界面：GitHub Token 折叠区（Well 内嵌，不是卡片） */
+/* v4.5 Signal Grid：GitHub Token 折叠区（发丝线分隔，不做内嵌卡片） */
 .token-details {
-    margin-top: 16px;
-    border-radius: 14px;
-    background: var(--well-2);
-    padding: 0 16px;
+    margin-top: 18px;
+    border-top: 1px solid var(--line);
 }
 
 .token-details summary {
     cursor: pointer;
     color: var(--muted);
-    font-size: 12.5px;
-    padding: 11px 0;
+    font-family: var(--mono);
+    font-size: 11.5px;
+    padding: 13px 0;
     user-select: none;
     transition: color .16s;
 }
@@ -29,21 +28,21 @@
 .token-input {
     flex: 1;
     min-width: 200px;
-    height: 40px;
-    padding: 0 14px;
-    border-radius: 12px;
-    border: 1px solid transparent;
-    background: var(--surface);
-    color: var(--text);
-    font-size: 12.5px;
+    height: 38px;
+    padding: 0 12px;
+    border-radius: var(--radius-sm);
+    border: 1px solid var(--line-2);
+    background: var(--field);
+    color: var(--ink);
+    font-size: 12px;
     font-family: var(--mono);
     outline: none;
-    transition: border-color .18s, box-shadow .18s;
+    transition: border-color .16s, box-shadow .16s;
 }
 
 .token-input:focus {
-    border-color: var(--accent-line);
-    box-shadow: 0 0 0 4px var(--accent-soft);
+    border-color: var(--ink);
+    box-shadow: 0 0 0 3px var(--accent-soft);
 }
 
 .token-details .hint {

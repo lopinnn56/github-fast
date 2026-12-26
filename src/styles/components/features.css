@@ -1,44 +1,38 @@
-/* v4.4 新界面：使用方式 —— 编辑部式三栏，大号细体序号 + 竖线分隔 */
+/* v4.5 Signal Grid：使用方式 —— 编辑式编号行，发丝线分隔，不做三张等宽卡片 */
 .feature-grid {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 0;
+    border-bottom: 1px solid var(--line);
 }
 
 .feature-card {
-    padding: 6px 32px;
-    border-left: 1px solid var(--line);
-}
-
-.feature-card:first-child {
-    border-left: 0;
-    padding-left: 0;
-}
-
-.feature-card:last-child {
-    padding-right: 0;
+    display: grid;
+    grid-template-columns: 88px minmax(0, 1fr) auto;
+    gap: 24px;
+    align-items: baseline;
+    padding: 26px 0;
+    border-top: 1px solid var(--line);
 }
 
 .feature-num {
-    display: block;
-    font-size: 54px;
-    font-weight: 200;
+    font-family: var(--mono);
+    font-size: 34px;
+    font-weight: 400;
     line-height: 1;
     letter-spacing: -.05em;
     color: var(--ink);
+    opacity: .22;
     font-variant-numeric: tabular-nums;
-    margin-bottom: 18px;
-    transition: color .2s ease;
+    transition: opacity .18s ease, color .18s ease;
 }
 
 .feature-card:hover .feature-num {
-    color: var(--accent-strong);
+    opacity: 1;
+    color: var(--accent);
 }
 
 .feature-card h3 {
     font-size: 19px;
     font-weight: 700;
-    letter-spacing: -.01em;
+    letter-spacing: -.015em;
     color: var(--ink);
     margin-bottom: 8px;
 }
@@ -46,7 +40,20 @@
 .feature-card p {
     color: var(--muted);
     font-size: 14px;
-    line-height: 1.75;
+    line-height: 1.8;
+    max-width: 620px;
+}
+
+.feature-tag {
+    font-family: var(--mono);
+    font-size: 10px;
+    font-weight: 500;
+    letter-spacing: .1em;
+    color: var(--muted);
+    border: 1px solid var(--line);
+    border-radius: var(--radius-xs);
+    padding: 3px 7px;
+    white-space: nowrap;
 }
 
 .feature-card code,
@@ -56,8 +63,8 @@
     font-size: .88em;
     background: var(--well);
     color: var(--text-2);
-    padding: 2px 6px;
-    border-radius: 6px;
+    padding: 2px 5px;
+    border-radius: var(--radius-xs);
 }
 
 .feature-card em,

@@ -1,6 +1,6 @@
-/* v4.4 新界面：不支持 backdrop-filter 时的降级 */
+/* v4.5 Signal Grid：不支持 backdrop-filter 时的降级 */
 @supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
-    .nav-inner {
-        background: var(--surface);
+    .nav {
+        background: var(--bg);
     }
 }

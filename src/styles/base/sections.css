@@ -1,8 +1,8 @@
-/* v4.4 新界面：区块与粗黑标题（序号内嵌，不做 kicker 堆叠） */
+/* v4.5 Signal Grid：区块与编辑式标题 —— 墨色顶线 + 左标题右说明的非对称双栏 */
 .section {
-    max-width: 1120px;
+    max-width: 1200px;
     margin: 0 auto;
-    padding: 88px 24px;
+    padding: 88px 32px;
 }
 
 .container {
@@ -10,34 +10,51 @@
 }
 
 .section-head {
-    max-width: 720px;
-    margin-bottom: 38px;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 340px);
+    gap: 20px 48px;
+    align-items: end;
+    padding-top: 20px;
+    margin-bottom: 40px;
+    border-top: 1px solid var(--ink);
 }
 
-.section-head h2 {
+.sec-eyebrow {
     display: flex;
-    align-items: baseline;
-    gap: 14px;
-    font-size: clamp(30px, 3.6vw, 44px);
-    font-weight: 800;
-    letter-spacing: -.04em;
-    line-height: 1.05;
-    color: var(--ink);
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 14px;
+    font-family: var(--mono);
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: .1em;
+    text-transform: uppercase;
+    color: var(--muted);
 }
 
 .sec-index {
-    font-family: var(--mono);
-    font-size: .34em;
-    font-weight: 500;
-    letter-spacing: .02em;
     color: var(--accent-strong);
+    font-weight: 600;
+}
+
+.sec-rule {
+    width: 24px;
+    height: 1px;
+    background: var(--line-2);
     flex: none;
 }
 
+.section-head h2 {
+    font-size: clamp(30px, 3.8vw, 48px);
+    font-weight: 800;
+    letter-spacing: -.04em;
+    line-height: 1.04;
+    color: var(--ink);
+}
+
 .section-desc {
-    margin-top: 14px;
     color: var(--muted);
-    font-size: 15px;
-    line-height: 1.75;
-    max-width: 620px;
+    font-size: 14.5px;
+    line-height: 1.8;
+    padding-bottom: 4px;
 }
